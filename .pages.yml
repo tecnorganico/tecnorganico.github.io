@@ -278,9 +278,15 @@ content:
         type: date
         required: true
       - name: summary
-        label: Resumo
+        label: Resumo do texto
         type: text
         required: true
+        description: Escreva em uma ou duas frases o que a pessoa encontrará; aparece na página e serve de descrição SEO quando o campo abaixo estiver vazio.
+      - name: seo_description
+        label: Descrição para buscadores (opcional)
+        type: text
+        required: false
+        description: Resuma o conteúdo com precisão, de preferência em 120–160 caracteres. Se vazio, o resumo do texto será usado. Não repita palavras-chave artificialmente.
       - name: section
         label: Seção editorial
         type: select
