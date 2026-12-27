@@ -1,0 +1,32 @@
+name: Portal preview QA
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+concurrency:
+  group: portal-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:artifact
+      - run: npx playwright test --project=chromium --project=mobile-chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portal-preview
+          path: |
+            _site
+            playwright-report
+          retention-days: 7

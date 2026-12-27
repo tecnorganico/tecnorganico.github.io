@@ -277,3 +277,5 @@ button:focus-visible, a:focus-visible {
   .resume-timeline > li { break-inside: avoid; padding-bottom: 18px; }
   a { color: inherit; }
 }
+
+.nerd-cta { display:inline-flex; align-items:center; padding:8px 12px; margin-top:8px; min-height:44px; border:2px solid var(--chat-cabecalho); border-radius:10px; color:var(--chat-texto); background:var(--chat-selecao); text-decoration:underline; }

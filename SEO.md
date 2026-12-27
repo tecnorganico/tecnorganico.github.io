@@ -26,3 +26,6 @@ O acompanhamento de indexação depende de acesso do titular ao Google Search Co
 - OpenAI: https://developers.openai.com/api/docs/bots
 - Anthropic: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
 - Open Graph: https://ogp.me/
+
+## Política de rastreamento (27/12/2026)
+O sitemap lista páginas públicas canônicas e registros autorizados; versões em rascunho e a página 404 não entram. O robots.txt permite Googlebot, Bingbot, OAI-SearchBot e ChatGPT-User, mas desabilita GPTBot para treinamento. A permissão não garante indexação nem citação. Referências: https://developers.openai.com/api/docs/bots ; https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap ; https://www.bing.com/webmasters/help/sitemaps-3b5cf6ed . O llms.txt é um índice auxiliar, não um mecanismo oficial de indexação. Verificar/registrar sitemap no Search Console e Bing Webmaster Tools quando houver acesso autorizado.

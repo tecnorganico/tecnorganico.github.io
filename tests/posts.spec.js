@@ -8,9 +8,10 @@ const AxeBuilder = require("@axe-core/playwright").default;
 const root = path.resolve(__dirname, "..");
 const generator = path.join(root, "scripts/build-posts.js");
 const fixtureSource = path.join(__dirname, "fixtures/posts");
-const fixtureOutput = path.join(root, "test-results/posts-fixture-output");
 
-test("excludes draft posts from generated pages, listing, and search", async () => {
+
+test("excludes draft posts from generated pages, listing, and search", async ({}, testInfo) => {
+  const fixtureOutput=testInfo.outputPath("posts");
   fs.rmSync(fixtureOutput, { recursive: true, force: true });
   execFileSync(process.execPath, [generator], {
     env: { ...process.env, POSTS_SOURCE: fixtureSource, POSTS_OUTPUT: fixtureOutput },
@@ -25,9 +26,9 @@ test("excludes draft posts from generated pages, listing, and search", async () 
   expect(listing).not.toContain("Fixture em rascunho");
 });
 
-test("removes a post page after it becomes a draft or is deleted", async () => {
-  const transitionSource = path.join(__dirname, "..", "test-results", "post-transition-source");
-  const transitionOutput = path.join(__dirname, "..", "test-results", "post-transition-output");
+test("removes a post page after it becomes a draft or is deleted", async ({}, testInfo) => {
+  const transitionSource = testInfo.outputPath("post-transition-source");
+  const transitionOutput = testInfo.outputPath("post-transition-output");
   fs.rmSync(transitionSource, { recursive: true, force: true });
   fs.rmSync(transitionOutput, { recursive: true, force: true });
   fs.mkdirSync(transitionSource, { recursive: true });
@@ -61,7 +62,8 @@ Texto temporário.
   expect(fs.existsSync(path.join(transitionOutput, "publicacao-transitoria.html"))).toBe(false);
 });
 
-test("renders a published individual page with a direct return link", async ({ page }) => {
+test("renders a published individual page with a direct return link", async ({ page }, testInfo) => {
+  const fixtureOutput=testInfo.outputPath("posts");
   fs.rmSync(fixtureOutput, { recursive: true, force: true });
   execFileSync(process.execPath, [generator], {
     env: { ...process.env, POSTS_SOURCE: fixtureSource, POSTS_OUTPUT: fixtureOutput },
@@ -70,20 +72,20 @@ test("renders a published individual page with a direct return link", async ({ p
   await page.goto(pathToFileURL(path.join(fixtureOutput, "fixture-publicada.html")).href);
   await expect(page.getByRole("heading", { name: "Fixture publicada" })).toBeVisible();
   await expect(page.locator(".post-body")).toContainText("Este texto existe apenas durante o teste");
-  await expect(page.getByRole("link", { name: "voltar ao início" })).toHaveAttribute("href", "../#escritos");
+  await expect(page.getByRole("link", { name: "voltar ao início" })).toHaveAttribute("href", "../");
 });
 
 test("provides a public writings listing and return link", async ({ page }) => {
   await page.goto("/posts/");
   await expect(page.getByRole("heading", { name: "Publicações" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "voltar ao início" })).toHaveAttribute("href", "../#escritos");
+  await expect(page.getByRole("link", { name: "voltar ao início" })).toHaveAttribute("href", "../");
   const posts = require("../scripts/build-posts").publicPosts();
   await expect(page.locator("[data-post]")).toHaveCount(posts.length);
   if (posts.length === 0) {
     await expect(page.getByRole("searchbox")).toHaveCount(0);
-    await expect(page.locator("[data-empty-posts]")).toContainText("os textos estão sendo cultivados");
+    await expect(page.locator("[data-empty-posts]")).toContainText("os textos desta seção estão sendo cultivados");
   } else {
-    await expect(page.getByRole("searchbox", { name: "buscar publicações" })).toBeVisible();
+    await expect(page.getByRole("searchbox", { name: "buscar neste acervo" })).toBeVisible();
     for (const post of posts) {
       await expect(page.locator("[data-post]")).toContainText([post.title]);
     }

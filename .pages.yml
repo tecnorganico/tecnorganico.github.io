@@ -1,15 +1,41 @@
 media:
   - name: images
-    label: Imagens do site
+    label: Imagens, mídias e materiais do site
     input: assets/media
     output: /assets/media
     categories:
       - image
+      - audio
+      - video
+      - document
+      - spreadsheet
+      - compressed
     extensions:
       - jpg
       - jpeg
       - png
       - webp
+      - mp3
+      - ogg
+      - wav
+      - opus
+      - m4a
+      - mp4
+      - webm
+      - ogv
+      - vtt
+      - pdf
+      - txt
+      - md
+      - csv
+      - zip
+      - epub
+      - odt
+      - ods
+      - odp
+      - docx
+      - xlsx
+      - pptx
     rename: safe
 
 content:
@@ -85,6 +111,10 @@ content:
           - name: response
             label: Apresentação da seção
             type: text
+          - name: editorialSection
+            label: Identificador da seção editorial
+            type: string
+            required: false
           - name: requiresPublications
             label: Mostrar somente quando houver artigos publicados
             type: boolean
@@ -224,6 +254,23 @@ content:
         label: Resumo
         type: text
         required: true
+      - name: section
+        label: Seção editorial
+        type: select
+        options:
+          values:
+            - value: pesquisas
+              label: Pesquisas
+            - value: ensaios
+              label: Ensaios e divulgação
+            - value: academicas
+              label: Publicações acadêmicas
+            - value: ensino
+              label: Ensino e materiais
+            - value: caderno
+              label: Caderno de pesquisa
+            - value: midia
+              label: Na mídia (clipping)
       - name: categories
         label: Categorias
         type: string
@@ -237,6 +284,59 @@ content:
         label: Texto alternativo da imagem
         type: text
         required: false
+      - name: source_outlet
+        label: Veículo original (clipping)
+        type: string
+        required: false
+      - name: source_title
+        label: Título original (clipping)
+        type: string
+        required: false
+      - name: source_author
+        label: Autoria original (clipping, se informada)
+        type: string
+        required: false
+      - name: source_date
+        label: Data original ISO (AAAA, AAAA-MM ou AAAA-MM-DD)
+        type: string
+        required: false
+      - name: source_role
+        label: Participação (clipping)
+        type: select
+        options:
+          values: [Entrevista, Fonte consultada, Participação em podcast, Menção, Mediação, Participação em debate, Depoimento, Coautoria]
+        required: false
+      - name: source_url
+        label: Link original HTTPS (clipping)
+        type: string
+        required: false
+      - name: media
+        label: Mídias e materiais complementares
+        type: object
+        list: true
+        required: false
+        fields:
+          - name: kind
+            label: Tipo
+            type: select
+            options:
+              values: [audio, video, youtube, download]
+          - name: title
+            label: Título ou descrição acessível
+            type: string
+            required: true
+          - name: src
+            label: Caminho em /assets/media/ ou link HTTPS (YouTube)
+            type: string
+            required: true
+          - name: captions
+            label: Legendas WebVTT (vídeo local)
+            type: string
+            required: false
+          - name: transcript
+            label: Caminho ou link da transcrição
+            type: string
+            required: false
       - name: draft
         label: Rascunho — não publicar
         type: boolean

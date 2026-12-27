@@ -30,6 +30,14 @@ function createMessage(text, type = "received", title = "") {
   return article;
 }
 
+function createNerdMessage() {
+  const article = createMessage("precisa de uma mãozinha com tecnologia? também trabalho com suporte remoto e cuidados digitais.");
+  article.classList.add("nerd-callout");
+  const link = document.createElement("a");
+  link.className = "nerd-cta"; link.href = "https://cuidadosdigitais.com.br/"; link.textContent = "Conheça o Nerd de Aluguel";
+  article.append(link); return article;
+}
+
 function createResumeMessage() {
   const article = document.createElement("article");
   article.className = "message message-received resume-message";
@@ -191,6 +199,7 @@ function createTimeline(entries) {
 function renderHome() {
   conversation.replaceChildren(
     createMessage(state.content.greeting),
+    createNerdMessage(),
     createResumeMessage(),
     createMessage(state.content.introduction)
   );
@@ -216,6 +225,18 @@ function renderPath(path) {
   if (path.id === "projetos") conversation.append(createResumeMessage());
   if (path.reading) conversation.append(createReadingPanel(path.reading));
   if (path.timeline?.length) conversation.append(createTimeline(path.timeline));
+  if (path.editorialSection) {
+    const matching = state.publications.filter(p => (p.section || "ensaios") === path.editorialSection);
+    const info = createMessage(matching.length ? "escolha um texto para abrir no leitor." : "ainda não há textos desta seção publicados aqui.", "received");
+    const list = document.createElement("ul");
+    for (const post of matching) {
+      const li = document.createElement("li"), link = document.createElement("a");
+      link.href = "posts/" + encodeURIComponent(post.slug) + ".html"; link.textContent = post.title;
+      li.append(link); list.append(li);
+    }
+    if (list.childElementCount) info.append(list);
+    conversation.append(info);
+  }
   if (path.links) path.links.forEach((item) => conversation.append(createLinkMessage(item)));
   choices.replaceChildren();
   const otherPaths = availablePaths().filter((item) => item.id !== path.id);
@@ -267,6 +288,7 @@ function cycleTheme() {
   const themes = ["classic", "night", "olive"];
   const next = themes[(themes.indexOf(root.dataset.theme || "classic") + 1) % themes.length];
   root.dataset.theme = next;
+  try { localStorage.setItem("tecnorganico.portal.theme",next); } catch {}
   themeButtons.forEach((button) => {
     button.textContent = next === "classic" ? "tema" : next === "night" ? "tema escuro" : "tema oliva";
     button.setAttribute("aria-label", `Tema atual: ${next}. Mudar tema visual`);
@@ -309,7 +331,7 @@ async function start() {
     const initialRoute = routeFromLocation();
     if (initialRoute !== "home") navigate(initialRoute, { updateUrl: false });
   } catch (error) {
-    conversation.replaceChildren(createMessage("não foi possível carregar esta página. tente atualizar ou escreva para raffael@cuidadosdigitais.com.br."));
+    conversation.replaceChildren(createMessage("não foi possível carregar esta página. tente atualizar ou escreva para ramires@cuidadosdigitais.com.br."));
     document.querySelector(".navigation-hint").textContent = "conteúdo indisponível.";
     console.error("Falha ao carregar content/site.json:", error);
   }

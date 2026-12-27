@@ -148,7 +148,7 @@ test.describe("site QA", () => {
     await expect(page.locator('a[href="https://wa.me/5521977229377"]')).toBeVisible();
     await expect(page.locator('a[href="https://signal.me/#p/+5521977229377"]')).toBeVisible();
     await expect(page.locator('a[href="https://t.me/+5521977229377"]')).toBeVisible();
-    await expect(page.locator('a[href="mailto:raffael@cuidadosdigitais.com.br"]')).toBeVisible();
+    await expect(page.locator('a[href="mailto:ramires@cuidadosdigitais.com.br"]')).toBeVisible();
     await expect(page.locator('a[href="xmpp:imbariense@conversations.im?message"]')).toBeVisible();
     await expect(page.locator('a[href="https://matrix.to/#/@imbariense:matrix.org"]')).toBeVisible();
   });
