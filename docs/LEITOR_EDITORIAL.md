@@ -27,3 +27,17 @@ Barra expansível, visível por padrão, fonte/tamanho/tema/espaçamento/largura
 ## Próximas fases
 
 Ajustes essenciais globais; arquitetura das seções Pesquisas, Ensaios, Publicações acadêmicas e Ensino; mídia áudio/vídeo sob demanda, materiais de download e conteúdo interativo controlado; notas, marcadores, busca no texto, exportação, e validação de acessibilidade em dispositivo real. Publicar apenas após revisão. Manter Markdown como fonte e verificar backup no Marginália.
+
+## Seções e edição
+O campo **Seção editorial** determina onde um texto aparece: Pesquisas, Ensaios e divulgação, Publicações acadêmicas, Ensino e materiais ou Caderno de pesquisa. Textos antigos sem seção entram em Ensaios. Categorias continuam opcionais. A busca local usa título, resumo, categorias e corpo do texto; não consulta servidor externo.
+
+As seções também têm endereços próprios para abrir diretamente, sem JavaScript, além da navegação conversacional. O currículo e portfólio permanecem nos endereços anteriores.
+
+## Mídia e documentos
+No campo de mídias, informe título acessível, tipo e caminho. Arquivos locais ficam em `/assets/media/` e devem ser carregados no repositório **somente quando autorizados para publicação**. Para áudio, inclua transcrição; para vídeo local, forneça legendas WebVTT. Links do YouTube podem ser usados explicitamente e só conectam ao provedor se a pessoa clicar no botão de carregamento. Há um link direto alternativo. PDFs e outros formatos de documentos podem ser listados para download. Não há reprodução automática nem HTML bruto.
+
+## Preferências e anotações
+Ajustes globais de tema, fonte, tamanho e movimento ficam no navegador. Artigos têm controles específicos e independentes, com barra recolhível. O leitor guarda posição aproximada, marcador por seção e notas no dispositivo; exportação em Markdown não depende de cadastro. Em navegador privado ou ao limpar dados, as preferências podem desaparecer; exporte antes.
+
+## Fluxo editorial
+Mantenha textos inéditos no acervo privado. O repositório GitHub é público, inclusive na branch de teste. O CMS é apenas uma interface do GitHub, não um banco de documentos privados. Revisar cada mídia, consentimento, textos alternativos, referências e licença antes de enviar. Publicação no site somente depois da aprovação. Para revisar um texto já público, preserve atribuição, links e data original.

@@ -11,7 +11,7 @@ test('serves readable content and public links without JavaScript', async ({ pag
   await page.goto('/');
   await expect(page.locator('[data-conversation]')).toContainText(site.introduction);
   await expect(page.locator('[data-conversation]')).toContainText('vulnerabilidade digital');
-  await page.locator('[data-choices]').getByRole('link', {name:'portfólio',exact:true}).click();
+  await page.locator('[data-choices]').getByRole('link', {name:'sobre e portfólio',exact:true}).click();
   await expect(page).toHaveURL(/\/portfolio\/$/);
   const entries = site.paths.find(s=>s.id==='projetos').timeline;
   await expect(page.locator('.timeline article')).toHaveCount(entries.length);
@@ -24,7 +24,7 @@ test('serves readable content and public links without JavaScript', async ({ pag
 });
 
 test('provides canonical URLs, social photo and parseable authorship on every public page', async ({ page }) => {
-  const pages=['','rumos-e-habilidades/','portfolio/','contato/','posts/'];
+  const pages=['','rumos-e-habilidades/','portfolio/','contato/','posts/','pesquisas/','ensaios/','publicacoes-academicas/','ensino/','caderno-de-pesquisa/'];
   const titles=[];
   for(const route of pages) {
     await page.goto('/'+route);
@@ -58,8 +58,8 @@ test('sitemap and llms directory omit drafts and empty writings; error page is n
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');
 });
 
-test('new articles receive their own SEO and public author without exposing draft fixtures', async () => {
-  const output=path.resolve('test-results/seo-posts-fixtures');
+test('new articles receive their own SEO and public author without exposing draft fixtures', async ({}, testInfo) => {
+  const output=testInfo.outputPath('seo-posts-fixtures');
   execFileSync(process.execPath,['scripts/build-posts.js'],{env:{...process.env,POSTS_SOURCE:path.resolve('tests/fixtures/posts'),POSTS_OUTPUT:output}});
   const html=fs.readFileSync(path.join(output,'fixture-publicada.html'),'utf8');
   expect(html).toContain('https://tecnorganico.github.io/posts/fixture-publicada.html');
@@ -72,7 +72,7 @@ test.describe('static page accessibility', () => {
   test.use({javaScriptEnabled:true});
   test('keeps every section accessible and within the viewport', async ({page}) => {
     const AxeBuilder=require('@axe-core/playwright').default;
-    for(const route of ['rumos-e-habilidades/','portfolio/','contato/']) {
+    for(const route of ['rumos-e-habilidades/','portfolio/','contato/','pesquisas/','ensaios/','publicacoes-academicas/','ensino/','caderno-de-pesquisa/']) {
       await page.goto('/'+route);
       expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
       expect(await page.locator('body').evaluate(b=>b.scrollWidth<=b.clientWidth)).toBe(true);

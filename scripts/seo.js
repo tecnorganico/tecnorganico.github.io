@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const base = 'https://tecnorganico.github.io/';
-const routes = { trajetoria: 'rumos-e-habilidades/', projetos: 'portfolio/', curriculo: 'curriculo/', contato: 'contato/', escritos: 'posts/' };
+const routes = { trajetoria: 'rumos-e-habilidades/', projetos: 'portfolio/', curriculo: 'curriculo/', contato: 'contato/', escritos: 'posts/', pesquisas:'pesquisas/', ensaios:'ensaios/', academicas:'publicacoes-academicas/', ensino:'ensino/', caderno:'caderno-de-pesquisa/' };
 const readSite = () => JSON.parse(fs.readFileSync(path.join(__dirname, '../content/site.json'), 'utf8'));
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const absolute = value => new URL(value, base).href;
@@ -11,7 +11,8 @@ function metadata({title, description, url = '', type = 'website', schemaType = 
   title ||= site.seo.title;
   description ||= site.seo.description;
   const canonical = absolute(url);
-  const image = absolute(site.photo.src);
+  const image = absolute(article?.image || site.photo.src);
+  const imageAlt = article?.image ? (article.image_alt || '') : site.photo.alt;
   const person = { '@type':'Person', '@id':`${base}#raffael`, name:site.identity.name, url:base, image, jobTitle:'educador', description:site.introduction, knowsAbout:site.seo.topics, sameAs:['https://bantu.social/@tecnorganico','https://blog.bantu.social/tecnorganico/','https://pixelfed.social/esquecidinho'] };
   const webpage = { '@type':schemaType, '@id':canonical+'#pagina', url:canonical, name:title, description, inLanguage:'pt-BR', isPartOf:{'@id':base+'#site'}, about:{'@id':person['@id']} };
   if (schemaType === 'ProfilePage') webpage.mainEntity = {'@id':person['@id']};
@@ -29,12 +30,12 @@ function metadata({title, description, url = '', type = 'website', schemaType = 
     <meta property="og:url" content="${canonical}">
     <meta property="og:image" content="${image}">
     <meta property="og:image:secure_url" content="${image}">
-    <meta property="og:image:alt" content="${escape(site.photo.alt)}">
+    <meta property="og:image:alt" content="${escape(imageAlt)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escape(title)}">
     <meta name="twitter:description" content="${escape(description)}">
     <meta name="twitter:image" content="${image}">
-    <meta name="twitter:image:alt" content="${escape(site.photo.alt)}">
+    <meta name="twitter:image:alt" content="${escape(imageAlt)}">
     ${article ? `<meta property="article:published_time" content="${escape(article.date)}"><meta property="article:author" content="${base}">` : ''}
     <script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script>
     <title>${escape(title)}</title>`.replace(/[ \t]+$/gm, "");

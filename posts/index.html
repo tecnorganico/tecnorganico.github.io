@@ -26,31 +26,19 @@
     <title>Publicações — Raffael Baptista</title>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="../portal.css">
+    <script src="../portal.js" defer></script>
     <link rel="icon" type="image/jpeg" href="../assets/media/raffael-baptista.jpeg">
   </head>
   <body>
     <main class="post-main">
-      <a class="post-back" href="../#escritos">voltar ao início</a>
-<h1>Publicações</h1>
-<label class="post-search" hidden>buscar publicações
-  <input type="search" data-post-search placeholder="título, resumo ou categoria">
-</label>
-<section data-post-list><p data-empty-posts>os textos estão sendo cultivados. enquanto isso, conheça meus rumos e meu portfólio.</p></section>
-<script>
-const input = document.querySelector("[data-post-search]");
-const cards = [...document.querySelectorAll("[data-post]")];
-const empty = document.querySelector("[data-empty-posts]");
-input.addEventListener("input", () => {
-  const query = input.value.trim().toLowerCase();
-  let visible = 0;
-  cards.forEach((card) => {
-    const match = card.dataset.search.includes(query);
-    card.hidden = !match;
-    if (match) visible += 1;
-  });
-  if (empty) empty.hidden = visible > 0;
-});
-</script>
+      <a class="skip-link" href="#conteudo">pular para o conteúdo</a>
+      <div data-global-tools></div>
+      <a class="post-back" href="../">voltar ao início</a>
+<h1 id="conteudo" tabindex="-1">Publicações</h1>
+<section class="editorial-list" aria-label="publicações"><label class="post-search" hidden>buscar neste acervo
+  <input type="search" data-post-search placeholder="título, texto ou categoria">
+</label><p data-search-count aria-live="polite"></p><div data-post-list><p data-empty-posts>os textos desta seção estão sendo cultivados.</p></div></section>
     </main>
   </body>
 </html>

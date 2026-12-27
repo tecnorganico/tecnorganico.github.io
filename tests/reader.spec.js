@@ -18,7 +18,7 @@ test("reader supports a visible, collapsible toolbar and remembered text setting
   const root=path.resolve(__dirname,"..");
   const dir=testInfo.outputPath("reader");
   fs.mkdirSync(dir,{recursive:true});
-  for (const file of ["style.css","reader.css","reader.js"]) fs.copyFileSync(path.join(root,file),path.join(dir,file));
+  for (const file of ["style.css","reader.css","reader.js","portal.css","portal.js"]) fs.copyFileSync(path.join(root,file),path.join(dir,file));
   execFileSync(process.execPath,[path.join(root,"scripts/build-posts.js")],{env:{...process.env,POSTS_SOURCE:path.join(__dirname,"fixtures/posts"),POSTS_OUTPUT:path.join(dir,"posts")}});
   await page.goto(pathToFileURL(path.join(dir,"posts/fixture-publicada.html")).href);
   await expect(page.getByRole("navigation",{name:"Sumário"})).toBeVisible();
@@ -41,4 +41,23 @@ test("reader supports a visible, collapsible toolbar and remembered text setting
   await expect(page.locator("#reader-size")).toHaveText("100%");
   expect(fs.existsSync(path.join(dir,"posts/downloads/fixture-publicada.md"))).toBe(true);
   expect(fs.existsSync(path.join(dir,"posts/downloads/fixture-rascunho.md"))).toBe(false);
+});
+
+test("notes, bookmarks and export remain local",async({page},testInfo)=>{
+  const root=path.resolve(__dirname,".."),dir=testInfo.outputPath("notes");
+  fs.mkdirSync(dir,{recursive:true});
+  for(const file of ["style.css","reader.css","reader.js","portal.css","portal.js"])fs.copyFileSync(path.join(root,file),path.join(dir,file));
+  execFileSync(process.execPath,[path.join(root,"scripts/build-posts.js")],{env:{...process.env,POSTS_SOURCE:path.join(__dirname,"fixtures/posts"),POSTS_OUTPUT:path.join(dir,"posts")}});
+  await page.goto(pathToFileURL(path.join(dir,"posts/fixture-publicada.html")).href);
+  await page.locator(".reader-notes summary").click();
+  await page.getByLabel("Nota de leitura").fill("Minha nota de teste");
+  await page.getByRole("button",{name:"Salvar nota"}).click();
+  await page.getByRole("button",{name:"Marcar posição atual"}).click();
+  await expect(page.locator("[data-bookmarks] li")).toHaveCount(1);
+  await page.reload();
+  await page.locator(".reader-notes summary").click();
+  await expect(page.getByLabel("Nota de leitura")).toHaveValue("Minha nota de teste");
+  const download=page.waitForEvent("download");
+  await page.getByRole("button",{name:"Exportar notas e marcadores (.md)"}).click();
+  expect((await download).suggestedFilename()).toBe("fixture-publicada-anotacoes.md");
 });

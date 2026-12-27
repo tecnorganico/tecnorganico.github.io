@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { metadata } = require("./seo");
 const yaml = require("js-yaml");
-const { renderDocument } = require("./markdown");
+const { renderDocument, safeAsset } = require("./markdown");
 
 const root = path.resolve(__dirname, "..");
 const sourceDir = path.resolve(process.env.POSTS_SOURCE || path.join(root, "content/posts"));
@@ -19,6 +19,10 @@ function parsePost(filePath) {
       if (typeof data[field] !== "string" || !data[field].trim()) throw new Error(`Campo obrigatório ${field}: ${filePath}`);
     }
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug)) throw new Error(`Slug inválido: ${filePath}`);
+    if (data.section != null && !["pesquisas","ensaios","academicas","ensino","caderno"].includes(data.section)) throw new Error(`Seção editorial inválida: ${filePath}`);
+    if (data.media != null && !Array.isArray(data.media)) throw new Error(`Mídias inválidas: ${filePath}`);
+    if (data.image && !safeAsset(data.image)) throw new Error(`Imagem de capa inválida: ${filePath}`);
+    if (data.image && !String(data.image_alt || "").trim()) throw new Error(`Descrição alternativa da capa ausente: ${filePath}`);
     if (data.categories != null && (!Array.isArray(data.categories) || data.categories.some(v => typeof v !== "string"))) throw new Error(`Categorias inválidas: ${filePath}`);
   }
   return { ...data, body: match[2].trim(), source: filePath };
@@ -49,6 +53,46 @@ function publicPosts() {
   return posts;
 }
 
+function validHttps(url) {
+  try { const u=new URL(url); return u.protocol==="https:" && !u.username && !u.password ? u.href : null; } catch {return null;}
+}
+function localMedia(url) { const asset=safeAsset(url); return asset ? "/" + asset.split("/").map(encodeURIComponent).join("/") : null; }
+function youtubeId(url) {
+  try { const u=new URL(url); if(u.protocol!=="https:") return null;
+    const id=u.hostname==="youtu.be" ? u.pathname.slice(1) : ["www.youtube.com","youtube.com","m.youtube.com"].includes(u.hostname) ? u.searchParams.get("v") : null;
+    return /^[A-Za-z0-9_-]{11}$/.test(id || "") ? id : null;
+  } catch {return null;}
+}
+function postMedia(post) {
+  return (post.media || []).map(m=>{
+    if (!m || !["audio","video","youtube","download"].includes(m.kind) || typeof m.title!=="string" || !m.title.trim()) throw new Error("Mídia sem tipo/título: "+post.slug);
+    const src=m.kind==="youtube" ? validHttps(m.src) : localMedia(m.src);
+    if (!src || (m.kind==="youtube" && !youtubeId(src))) throw new Error("Endereço de mídia inválido: "+post.slug);
+    const ext=src.split(".").pop().toLowerCase();
+    if(m.kind==="audio" && !["mp3","ogg","wav","m4a","opus"].includes(ext)) throw new Error("Formato de áudio não permitido: "+post.slug);
+    if(m.kind==="video" && !["mp4","webm","ogv"].includes(ext)) throw new Error("Formato de vídeo não permitido: "+post.slug);
+    if(m.kind==="download" && !["pdf","md","txt","csv","zip","epub","odt","odp","ods","docx","pptx","xlsx"].includes(ext)) throw new Error("Formato de material não permitido: "+post.slug);
+    const captions=m.captions ? localMedia(m.captions) : null;
+    const transcript=m.transcript ? (localMedia(m.transcript)||validHttps(m.transcript)) : null;
+    if(m.captions && (!captions || !/\.vtt$/i.test(captions))) throw new Error("Legendas inválidas: "+post.slug);
+    if(m.transcript && !transcript) throw new Error("Transcrição inválida: "+post.slug);
+    if(m.kind==="audio" && !transcript) throw new Error("Áudio precisa de transcrição: "+post.slug);
+    if(m.kind==="video" && !captions) throw new Error("Vídeo local precisa de legendas WebVTT: "+post.slug);
+    const decoded = v => v && v.startsWith("/assets/media/") ? decodeURIComponent(v) : v;
+    return {kind:m.kind,title:m.title,src:decoded(src),captions:decoded(captions),transcript:decoded(transcript)};
+  });
+}
+function renderMedia(post) {
+  const media=postMedia(post);
+  return media.length ? '<section class="article-media"><h2>Materiais complementares</h2>'+media.map(m=>{
+    const src=m.kind==="youtube"?m.src:localMedia(m.src);
+    const caption=m.captions?localMedia(m.captions):null;
+    const transcript=m.transcript?(localMedia(m.transcript)||m.transcript):null;
+    if(m.kind==="download") return '<p><a href="'+escapeHtml(src)+'" download>'+escapeHtml(m.title)+' (baixar arquivo)</a></p>';
+    const type=m.kind==="youtube"?"youtube":m.kind;
+    return '<figure class="media-card"><figcaption>'+escapeHtml(m.title)+'</figcaption><button type="button" data-load-media data-kind="'+type+'" data-src="'+escapeHtml(src)+'" data-title="'+escapeHtml(m.title)+'"'+(caption?' data-captions="'+escapeHtml(caption)+'"':'')+'>Carregar '+(type==="audio"?"áudio":"vídeo")+(type==="youtube"?" do YouTube (conexão externa)":"")+'</button><p><a href="'+escapeHtml(src)+'">Abrir mídia diretamente</a>'+(transcript?' · <a href="'+escapeHtml(transcript)+'">Ler transcrição</a>':'')+'</p><div data-media-target></div></figure>';
+  }).join("")+'</section>' : '';
+}
 function pageShell(title, content, depth = 0, seo = {}) {
   const prefix = "../".repeat(depth);
   return `<!doctype html>
@@ -59,44 +103,35 @@ function pageShell(title, content, depth = 0, seo = {}) {
     ${metadata({title: `${title} — Raffael Baptista`, ...seo})}
     <link rel="stylesheet" href="${prefix}style.css">
     <link rel="stylesheet" href="${prefix}reader.css">
+    <link rel="stylesheet" href="${prefix}portal.css">
+    <script src="${prefix}portal.js" defer></script>
     <link rel="icon" type="image/jpeg" href="${prefix}assets/media/raffael-baptista.jpeg">
   </head>
   <body${seo.article ? ' class="reader-page"' : ""}>
     <main class="post-main">
+      <a class="skip-link" href="#conteudo">pular para o conteúdo</a>
+      ${seo.article ? "" : '<div data-global-tools></div>'}
       ${content}
     </main>
 ${seo.article ? `    <script src="${prefix}reader.js" defer></script>\n` : ""}  </body>
 </html>`;
 }
 
-function renderIndex(posts) {
-  const entries = posts.map((post) => `<article class="post-card" data-post data-search="${escapeHtml(`${post.title} ${post.summary} ${(post.categories || []).join(" ")}`.toLowerCase())}">
-  <h2><a href="${escapeHtml(`${post.slug}.html`)}">${escapeHtml(post.title)}</a></h2>
+function renderCards(posts, prefix = "", label = "publicações") {
+  const entries = posts.map((post) => `<article class="post-card" data-post data-search="${escapeHtml(`${post.title} ${post.summary} ${(post.categories || []).join(" ")} ${post.body}`.toLowerCase())}">
+  <h2><a href="${escapeHtml(`${prefix}${post.slug}.html`)}">${escapeHtml(post.title)}</a></h2>
   <p>${escapeHtml(post.summary)}</p>
   <p class="post-meta">${escapeHtml(post.date)}${post.categories?.length ? ` · ${escapeHtml(post.categories.join(", "))}` : ""}</p>
 </article>`).join("\n");
-  const empty = `<p data-empty-posts>${posts.length ? "nenhum texto encontrado para esta busca." : "os textos estão sendo cultivados. enquanto isso, conheça meus rumos e meu portfólio."}</p>`;
-  return pageShell("Publicações", `<a class="post-back" href="../#escritos">voltar ao início</a>
-<h1>Publicações</h1>
-<label class="post-search"${posts.length ? "" : " hidden"}>buscar publicações
-  <input type="search" data-post-search placeholder="título, resumo ou categoria">
-</label>
-<section data-post-list>${entries}${empty}</section>
-<script>
-const input = document.querySelector("[data-post-search]");
-const cards = [...document.querySelectorAll("[data-post]")];
-const empty = document.querySelector("[data-empty-posts]");
-input.addEventListener("input", () => {
-  const query = input.value.trim().toLowerCase();
-  let visible = 0;
-  cards.forEach((card) => {
-    const match = card.dataset.search.includes(query);
-    card.hidden = !match;
-    if (match) visible += 1;
-  });
-  if (empty) empty.hidden = visible > 0;
-});
-</script>`, 1, {url:"posts/", description:"Escritos de Raffael Baptista sobre educação, tecnologia e território.", schemaType:"CollectionPage", noindex:posts.length === 0});
+  const empty = `<p data-empty-posts${posts.length?" hidden":""}>${posts.length ? "nenhum texto encontrado para esta busca." : "os textos desta seção estão sendo cultivados."}</p>`;
+  return `<section class="editorial-list" aria-label="${escapeHtml(label)}"><label class="post-search"${posts.length ? "" : " hidden"}>buscar neste acervo
+  <input type="search" data-post-search placeholder="título, texto ou categoria">
+</label><p data-search-count aria-live="polite"></p><div data-post-list>${entries}${empty}</div></section>`;
+}
+function renderIndex(posts) {
+  return pageShell("Publicações", `<a class="post-back" href="../">voltar ao início</a>
+<h1 id="conteudo" tabindex="-1">Publicações</h1>
+${renderCards(posts)}`, 1, {url:"posts/", description:"Escritos de Raffael Baptista sobre educação, tecnologia e território.", schemaType:"CollectionPage", noindex:posts.length === 0});
 }
 
 function renderPost(post) {
@@ -116,14 +151,16 @@ function renderPost(post) {
 ${toolbar}
 <article class="post-article" data-reader-article data-slug="${escapeHtml(post.slug)}">
   <p class="post-meta">${escapeHtml(post.date)}${post.categories?.length ? ` · ${escapeHtml(post.categories.join(", "))}` : ""}</p>
-  <h1>${escapeHtml(post.title)}</h1>
+  <h1 id="conteudo" tabindex="-1">${escapeHtml(post.title)}</h1>
   <p class="post-summary">${escapeHtml(post.summary)}</p>
   <div class="reader-progress reader-secondary"><label for="reader-progress">Progresso de leitura</label><progress id="reader-progress" max="100" value="0"></progress><span data-progress-value>0%</span><button type="button" data-resume hidden>Retomar leitura</button></div>
   ${image}
   ${toc}
   <div class="post-body">${doc.html}</div>
+  ${renderMedia(post)}
 </article>
-<p class="reader-secondary reader-download"><a href="downloads/${escapeHtml(post.slug)}.md" download>Baixar texto em Markdown</a> · <a class="post-back" href="../#escritos">voltar ao início</a></p>`, 1, {url:`posts/${post.slug}.html`,description:post.summary,type:"article",article:post});
+<details class="reader-notes reader-secondary"><summary>Minhas anotações e marcadores (neste dispositivo)</summary><p>As notas ficam no seu navegador. Não são enviadas ao site.</p><label>Nota de leitura <textarea data-reader-note rows="5" maxlength="10000"></textarea></label><p><button type="button" data-save-note>Salvar nota</button> <button type="button" data-add-bookmark>Marcar posição atual</button> <button type="button" data-export-notes>Exportar notas e marcadores (.md)</button></p><p data-note-status role="status"></p><ul data-bookmarks></ul></details>
+<p class="reader-secondary reader-download"><a href="downloads/${escapeHtml(post.slug)}.md" download>Baixar texto em Markdown</a> · <a class="post-back" href="../">voltar ao início</a></p>`, 1, {url:`posts/${post.slug}.html`,description:post.summary,type:"article",article:post});
 }
 
 function build() {
@@ -133,7 +170,7 @@ function build() {
     if (file.endsWith(".html")) fs.rmSync(path.join(outputDir, file));
   }
   fs.writeFileSync(path.join(outputDir, "index.html"), renderIndex(posts));
-  fs.writeFileSync(path.join(outputDir, "manifest.json"), JSON.stringify(posts.map(({ slug, title }) => ({ slug, title }))));
+  fs.writeFileSync(path.join(outputDir, "manifest.json"), JSON.stringify(posts.map(({ slug, title, section, summary, categories }) => ({ slug, title, section:section || "ensaios", summary, categories:categories || [] }))));
   const downloads = path.join(outputDir, "downloads");
   fs.mkdirSync(downloads, {recursive:true});
   for (const file of fs.readdirSync(downloads)) if (file.endsWith(".md")) fs.rmSync(path.join(downloads, file));
@@ -145,4 +182,4 @@ function build() {
 }
 
 if (require.main === module) build();
-module.exports = { build, parsePost, publicPosts, renderMarkdown };
+module.exports = { build, parsePost, publicPosts, renderMarkdown, renderCards, postMedia };

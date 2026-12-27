@@ -12,6 +12,7 @@ const safeAsset = (url) => {
     const local = decodeURIComponent(clean);
     const parts = local.slice(mediaPrefix.length).split("/");
     if (parts.some(p => !p || p === "." || p === ".." || p.startsWith(".") || /[\\\x00-\x1f]/.test(p))) return null;
+    if (!/\.(?:jpe?g|png|webp|gif|avif|mp3|ogg|wav|opus|m4a|mp4|webm|ogv|vtt|pdf|txt|md|csv|zip|epub|odt|ods|odp|docx|xlsx|pptx)$/i.test(local)) return null;
     return local.slice(1);
   } catch { return null; }
 };

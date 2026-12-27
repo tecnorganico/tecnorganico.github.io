@@ -18,7 +18,7 @@ module.exports = defineConfig({
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        command: "python3 -m http.server 8765",
+        command: "python3 -m http.server 8765 --directory _site",
         url: "http://127.0.0.1:8765",
         reuseExistingServer: true,
         timeout: 10000,

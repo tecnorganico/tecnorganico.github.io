@@ -6,7 +6,12 @@ pode me chamar de Raffael, atuo como educador que trabalha com tecnologia e escr
 
 ## Páginas
 - [rumos & habilidades](https://tecnorganico.github.io/rumos-e-habilidades/)
-- [portfólio](https://tecnorganico.github.io/portfolio/)
+- [sobre e portfólio](https://tecnorganico.github.io/portfolio/)
+- [pesquisas](https://tecnorganico.github.io/pesquisas/)
+- [ensaios e divulgação](https://tecnorganico.github.io/ensaios/)
+- [publicações acadêmicas](https://tecnorganico.github.io/publicacoes-academicas/)
+- [ensino e materiais](https://tecnorganico.github.io/ensino/)
+- [caderno de pesquisa](https://tecnorganico.github.io/caderno-de-pesquisa/)
 - [fale comigo](https://tecnorganico.github.io/contato/)
 - [currículo](https://tecnorganico.github.io/curriculo/)
 
