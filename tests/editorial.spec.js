@@ -53,3 +53,15 @@ test("presents an accessible timeline with real photographs and a video link", a
   await expect(timeline).toHaveCount(0);
   await page.screenshot({ path: testInfo.outputPath("inicio.png"), fullPage: true, scale: "css" });
 });
+
+
+test("shows full public identity and a correctly labelled citation for a clipping", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("[data-site-name]")).toHaveText("Rafael Ramires Baptista");
+  await page.goto("/posts/midia-afro-tv-novembro-negro-ia.html");
+  await expect(page.getByRole("heading", {name:"Como citar este registro"})).toBeVisible();
+  await expect(page.locator("[data-citation]")).toContainText("BAPTISTA, Rafael Ramires.");
+  await expect(page.locator("[data-citation]")).toContainText("https://tecnorganico.github.io/posts/midia-afro-tv-novembro-negro-ia.html");
+  await expect(page.getByRole("button", {name:"Copiar referência"})).toBeVisible();
+  await expect(page.locator(".article-citation")).toContainText("não a publicação de origem");
+});
