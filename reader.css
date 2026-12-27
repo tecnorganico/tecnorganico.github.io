@@ -249,7 +249,7 @@
   --reader-border: #a3ada4;
   --reader-link: #175f49;
   --reader-size: 100%;
-  --reader-font: "IBM Plex Sans", system-ui, sans-serif;
+  --reader-font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --reader-width: 68ch;
   --reader-line: 1.65;
   --reader-letter: normal;

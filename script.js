@@ -33,7 +33,7 @@ function createMessage(text, type = "received", title = "") {
 }
 
 function createNerdMessage() {
-  const article = createMessage("precisa de uma mãozinha com tecnologia? também trabalho com suporte remoto e cuidados digitais.");
+  const article = createMessage("precisa de uma mãozinha com tecnologia?");
   article.classList.add("nerd-callout");
   const link = document.createElement("a");
   link.className = "nerd-cta"; link.href = "https://cuidadosdigitais.com.br/"; link.textContent = "Conheça o Nerd de Aluguel";
@@ -199,13 +199,11 @@ function createTimeline(entries) {
 }
 
 function renderHome() {
-  conversation.replaceChildren(
-    createMessage(state.content.greeting),
-    createNerdMessage(),
-    createResumeMessage(),
-    createMessage(state.content.introduction)
-  );
-  if (state.content.seo?.topics?.length) conversation.append(createMessage(state.content.seo.topics.join(", ") + ".", "received", "temas de trabalho e escrita"));
+  const welcome = createMessage(state.content.greeting);
+  const introduction = document.createElement("p");
+  introduction.textContent = state.content.introduction;
+  welcome.append(introduction);
+  conversation.replaceChildren(welcome, createNerdMessage());
   renderChoices();
   document.querySelector(".navigation-hint").textContent = "escolha um caminho para continuar.";
   updateCurrentNavigation("home");
@@ -316,13 +314,13 @@ function cycleTheme() {
 }
 
 async function start() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
   try {
-    const response = await fetch("content/site.json");
+    const [response, manifest] = await Promise.all([fetch("content/site.json", {signal: controller.signal}), fetch("posts/manifest.json", {signal: controller.signal})]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    state.content = await response.json();
-    const manifest = await fetch("posts/manifest.json");
     if (!manifest.ok) throw new Error(`Manifesto de publicações: HTTP ${manifest.status}`);
-    state.publications = await manifest.json();
+    [state.content, state.publications] = await Promise.all([response.json(), manifest.json()]);
     document.querySelectorAll("[data-site-name]").forEach((element) => {
       element.textContent = state.content.identity.name;
     });
@@ -333,21 +331,71 @@ async function start() {
       element.textContent = state.content.identity.subtitle;
     });
     document.querySelectorAll("[data-site-photo]").forEach((element) => {
-      element.src = state.content.photo.src;
+      // Keep the compact build-time avatar; change it only for another profile photo.
+      const expected = state.content.photo.src.replace(/^\/+/, "");
+      if (expected !== "assets/media/raffael-baptista.jpeg") element.src = state.content.photo.src;
       element.alt = state.content.photo.alt;
     });
     renderHome();
     const initialRoute = routeFromLocation();
     if (initialRoute !== "home") navigate(initialRoute, { updateUrl: false });
+    return true;
   } catch (error) {
-    conversation.replaceChildren(createMessage("não foi possível carregar esta página. tente atualizar ou escreva para ramires@cuidadosdigitais.com.br."));
-    document.querySelector(".navigation-hint").textContent = "conteúdo indisponível.";
-    console.error("Falha ao carregar content/site.json:", error);
+    // The pre-rendered home and direct links still work if the network fails.
+    state.content = null;
+    return false;
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
 resetButtons.forEach((button) => button.addEventListener("click", resetConversation));
 themeButtons.forEach((button) => button.addEventListener("click", cycleTheme));
-window.addEventListener("popstate", () => navigate(routeFromLocation(), { updateUrl: false, focus: true }));
-window.addEventListener("hashchange", () => navigate(routeFromLocation(), { updateUrl: false, focus: true }));
-start();
+// Keep the initial page static and complete. Only activate the conversation when
+// it is actually requested; a data-saving connection follows the static pages.
+const directRoutes = {
+  trajetoria: "rumos-e-habilidades/", projetos: "portfolio/", pesquisas: "pesquisas/",
+  ensaios: "ensaios/", academicas: "publicacoes-academicas/", ensino: "ensino/",
+  caderno: "caderno-de-pesquisa/", midia: "na-midia/", escritos: "posts/", contato: "contato/",
+};
+const directMode = navigator.connection?.saveData === true ||
+  ["slow-2g", "2g"].includes(navigator.connection?.effectiveType);
+let loading;
+function ensureConversation() {
+  if (state.content) return Promise.resolve(true);
+  if (!loading) loading = start().finally(() => { loading = null; });
+  return loading;
+}
+async function openInitial(id, fallback) {
+  if (!await ensureConversation()) { location.assign(fallback); return; }
+  navigate(id, { focus: true });
+}
+if (!directMode && choices) {
+  for (const anchor of choices.querySelectorAll("a.choice-button")) {
+    const id = Object.keys(directRoutes).find(key =>
+      new URL(directRoutes[key], location.href).pathname === new URL(anchor.href).pathname);
+    if (!id) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = anchor.className;
+    button.dataset.nav = id;
+    button.textContent = anchor.textContent;
+    button.addEventListener("click", () => openInitial(id, anchor.href));
+    anchor.replaceWith(button);
+  }
+}
+async function handleLocation() {
+  const id = location.hash.slice(1);
+  if (!Object.prototype.hasOwnProperty.call(directRoutes, id) && !state.content) return;
+  if (directMode && Object.prototype.hasOwnProperty.call(directRoutes, id)) {
+    location.replace(directRoutes[id]); return;
+  }
+  if (!await ensureConversation()) {
+    if (Object.prototype.hasOwnProperty.call(directRoutes, id)) location.replace(directRoutes[id]);
+    return;
+  }
+  navigate(routeFromLocation(), { updateUrl: false, focus: true });
+}
+window.addEventListener("popstate", handleLocation);
+window.addEventListener("hashchange", handleLocation);
+if (location.hash) handleLocation();
