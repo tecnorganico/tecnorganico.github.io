@@ -29,6 +29,7 @@ function parsePost(filePath) {
     if (data.image && !safeAsset(data.image)) throw new Error(`Imagem de capa inválida: ${filePath}`);
     if (data.image && !String(data.image_alt || "").trim()) throw new Error(`Descrição alternativa da capa ausente: ${filePath}`);
     if (data.authors != null && (!Array.isArray(data.authors) || data.authors.some(v => typeof v !== "string" || !v.trim()))) throw new Error(`Autoria inválida: ${filePath}`);
+    if (data.seo_description != null && typeof data.seo_description !== "string") throw new Error(`Descrição SEO inválida: ${filePath}`);
     if (data.categories != null && (!Array.isArray(data.categories) || data.categories.some(v => typeof v !== "string"))) throw new Error(`Categorias inválidas: ${filePath}`);
   }
   return { ...data, body: match[2].trim(), source: filePath };
@@ -151,7 +152,33 @@ function citationFor(post) {
   const note = post.section === "midia" ? "<p>Esta referência cita o registro no Jardim Digital, não a publicação de origem. Para citar o trabalho original, consulte a fonte indicada acima.</p>" : "";
   return '<section class="article-citation" aria-labelledby="citation-heading"><h2 id="citation-heading">' + label + '</h2><p>Referência sugerida (ABNT)</p><p data-citation>' + escapeHtml(reference) + '</p>' + note + '<button type="button" data-copy-citation hidden>Copiar referência</button><p role="status" data-citation-status></p></section>';
 }
-function renderPost(post) {
+function formatBytes(bytes) {
+  return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1).replace(".", ",")} KB`;
+}
+function authorsOf(post) {
+  return post.authors?.length ? post.authors : [readSite().identity.name];
+}
+function sourceNote(post) {
+  if (post.section !== "midia") return "";
+  return `<aside class="clipping-source" aria-label="Fonte original"><strong>Registro histórico · ${escapeHtml(post.source_role)}</strong><p>${escapeHtml(post.source_outlet)} · ${escapeHtml(post.source_date)}${post.source_author?" · "+escapeHtml(post.source_author):""}</p><p><a href="${escapeHtml(post.source_url)}">Acessar publicação original: ${escapeHtml(post.source_title)}</a></p><p>O texto abaixo é uma descrição do registro, não a reportagem original.</p></aside>`;
+}
+function authorNote(post) {
+  return `<p class="post-byline">${post.section === "midia" ? "Registro do acervo: " : "Autoria: "}${escapeHtml(authorsOf(post).join("; "))} · <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time></p>`;
+}
+function offlineHtml(post) {
+  const canonical = absolute("posts/" + post.slug + ".html");
+  const doc = renderDocument(post.body);
+  // Never load network resources when opening the text-only copy. The renderer already sanitizes Markdown.
+  const body = doc.html.replace(/<img\b[^>]*>/gi, image => {
+    const src = image.match(/\bsrc="([^"]*)"/i)?.[1];
+    const alt = image.match(/\balt="([^"]*)"/i)?.[1] || "Imagem";
+    return src && /^\/assets\/media\//.test(src) ? `<a href="${escapeHtml(absolute(src))}">Imagem: ${alt}</a>` : alt;
+  }).replace(/href="\/(?!\/)([^"]+)"/g, (_, route) => 'href="' + absolute(route) + '"');
+  const cover = post.image ? `<p><a href="${escapeHtml(absolute(post.image))}">Imagem de capa: ${escapeHtml(post.image_alt)}</a></p>` : "";
+  const supplemental = postMedia(post).map(m=>`<li><a href="${escapeHtml(m.kind==="youtube" ? m.src : absolute(localMedia(m.src)))}">${escapeHtml(m.title)}</a>${m.transcript ? ` · <a href="${escapeHtml(localMedia(m.transcript) ? absolute(localMedia(m.transcript)) : m.transcript)}">Transcrição</a>` : ""}</li>`).join("");
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${escapeHtml(canonical)}"><title>${escapeHtml(post.title)}</title><style>body{font:1.1rem/1.65 system-ui,sans-serif;max-width:68ch;margin:1rem auto;padding:0 1rem;overflow-wrap:anywhere}a{color:#005ea2}a:focus-visible{outline:3px solid}pre{white-space:pre-wrap}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid;padding:.35rem}img{max-width:100%}@media print{body{max-width:none;margin:0}a{color:inherit}}</style></head><body><main><h1>${escapeHtml(post.title)}</h1>${authorNote(post)}<p>${escapeHtml(post.summary)}</p><p>Versão leve para leitura offline. O texto integral, as notas e os links foram preservados; imagens, áudios e vídeos ficam disponíveis por links que exigem conexão.</p><p><a href="${escapeHtml(canonical)}">Versão na web e informações de origem</a></p>${sourceNote(post)}${cover}${body}${supplemental ? "<h2>Materiais complementares</h2><ul>"+supplemental+"</ul>" : ""}${citationFor(post).replace(/<button[^>]*>[^<]*<\/button><p role="status"[^>]*><\/p>/,"")}</main></body></html>`;
+}
+function renderPost(post, sizes) {
   const image = post.image ? `<img class="post-image" src="../${escapeHtml(post.image.replace(/^\/+/, ""))}" alt="${escapeHtml(post.image_alt || "")}">` : "";
   const doc = renderDocument(post.body);
   const toc = doc.headings.length ? `<nav class="reader-toc" aria-label="Sumário"><h2>Sumário</h2><ul>${doc.headings.map(h=>`<li data-level="${h.level}"><a href="#${escapeHtml(h.id)}">${escapeHtml(h.label)}</a></li>`).join("")}</ul></nav>` : "";
@@ -168,8 +195,9 @@ function renderPost(post) {
 <article class="post-article" data-reader-article data-slug="${escapeHtml(post.slug)}">
   <p class="post-meta">${escapeHtml(post.source_date || post.date)}${post.source_outlet ? " · "+escapeHtml(post.source_outlet) : ""}${post.categories?.length ? ` · ${escapeHtml(post.categories.join(", "))}` : ""}</p>
   <h1 id="conteudo" tabindex="-1">${escapeHtml(post.title)}</h1>
+  ${authorNote(post)}
   <p class="post-summary">${escapeHtml(post.summary)}</p>
-  ${post.section==="midia" ? `<aside class="clipping-source" aria-label="Fonte original"><strong>Registro histórico · ${escapeHtml(post.source_role)}</strong><p>${escapeHtml(post.source_outlet)} · ${escapeHtml(post.source_date)}${post.source_author?" · "+escapeHtml(post.source_author):""}</p><p><a href="${escapeHtml(post.source_url)}">Acessar publicação original: ${escapeHtml(post.source_title)}</a></p><p>O texto abaixo é uma descrição do registro, não a reportagem original.</p></aside>` : ""}
+  ${sourceNote(post)}
   <div class="reader-progress reader-secondary"><label for="reader-progress">Progresso de leitura</label><progress id="reader-progress" max="100" value="0"></progress><span data-progress-value>0%</span><button type="button" data-resume hidden>Retomar leitura</button></div>
   ${image}
   ${toc}
@@ -178,8 +206,8 @@ function renderPost(post) {
   ${citationFor(post)}
 </article>
 <details class="reader-notes reader-secondary"><summary>Minhas anotações e marcadores (neste dispositivo)</summary><p>As notas ficam no seu navegador. Não são enviadas ao site.</p><label>Nota de leitura <textarea data-reader-note rows="5" maxlength="10000"></textarea></label><p><button type="button" data-save-note>Salvar nota</button> <button type="button" data-add-bookmark>Marcar posição atual</button> <button type="button" data-export-notes>Exportar notas e marcadores (.md)</button></p><p data-note-status role="status"></p><ul data-bookmarks></ul></details>
-<p class="reader-secondary reader-download"><a href="downloads/${escapeHtml(post.slug)}.md" download>Baixar texto em Markdown</a> · <a class="post-back" href="../">voltar ao início</a></p>
-${toolbar}`, 1, {url:`posts/${post.slug}.html`,description:post.summary,type:"article",article:post});
+<section class="reader-secondary reader-download" aria-label="Download do texto"><h2>Baixar para ler depois</h2><p><a href="downloads/${escapeHtml(post.slug)}.md" download>Baixar texto em Markdown</a> (${formatBytes(sizes.markdown)}) · <a href="downloads/${escapeHtml(post.slug)}.html" download>Baixar HTML leve para leitura offline</a> (${formatBytes(sizes.html)})</p><p>Os arquivos não exigem conta. Imagens e vídeos são links e podem exigir internet. <a class="post-back" href="../">voltar ao início</a></p></section>
+${toolbar}`, 1, {url:`posts/${post.slug}.html`,description:post.seo_description || post.summary,type:"article",article:post});
 }
 
 function build() {
@@ -192,10 +220,13 @@ function build() {
   fs.writeFileSync(path.join(outputDir, "manifest.json"), JSON.stringify(posts.map(({ slug, title, section, summary, categories }) => ({ slug, title, section:section || "ensaios", summary, categories:categories || [] }))));
   const downloads = path.join(outputDir, "downloads");
   fs.mkdirSync(downloads, {recursive:true});
-  for (const file of fs.readdirSync(downloads)) if (file.endsWith(".md")) fs.rmSync(path.join(downloads, file));
+  for (const file of fs.readdirSync(downloads)) if (/\.(md|html)$/.test(file)) fs.rmSync(path.join(downloads, file));
   for (const post of posts) {
-    fs.writeFileSync(path.join(outputDir, `${post.slug}.html`), renderPost(post));
+    const offline = offlineHtml(post);
+    const sizes = {markdown: fs.statSync(post.source).size, html: Buffer.byteLength(offline)};
+    fs.writeFileSync(path.join(outputDir, `${post.slug}.html`), renderPost(post, sizes));
     fs.copyFileSync(post.source, path.join(downloads, `${post.slug}.md`));
+    fs.writeFileSync(path.join(downloads, `${post.slug}.html`), offline);
   }
   console.log(`Generated ${posts.length} published post(s) in ${outputDir}`);
 }
