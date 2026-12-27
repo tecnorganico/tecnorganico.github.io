@@ -13,7 +13,7 @@ function metadata({title, description, url = '', type = 'website', schemaType = 
   const canonical = absolute(url);
   const image = absolute(article?.image || site.photo.src);
   const imageAlt = article?.image ? (article.image_alt || '') : site.photo.alt;
-  const person = { '@type':'Person', '@id':`${base}#raffael`, name:site.identity.name, url:base, image, jobTitle:'educador', description:site.introduction, knowsAbout:site.seo.topics, sameAs:['https://bantu.social/@tecnorganico','https://blog.bantu.social/tecnorganico/','https://pixelfed.social/esquecidinho'] };
+  const person = { '@type':'Person', '@id':`${base}#raffael`, name:site.identity.name, url:base, image, jobTitle:['Pesquisador','Educador','Técnico em informática'], description:site.introduction, knowsAbout:site.seo.topics, sameAs:['https://bantu.social/@tecnorganico','https://blog.bantu.social/tecnorganico/','https://pixelfed.social/esquecidinho'] };
   const webpage = { '@type':schemaType, '@id':canonical+'#pagina', url:canonical, name:title, description, inLanguage:'pt-BR', isPartOf:{'@id':base+'#site'}, about:{'@id':person['@id']} };
   if (schemaType === 'ProfilePage') webpage.mainEntity = {'@id':person['@id']};
   const graph = [person, {'@type':'WebSite','@id':base+'#site',url:base,name:site.identity.name,inLanguage:'pt-BR',publisher:{'@id':person['@id']}}, webpage];
