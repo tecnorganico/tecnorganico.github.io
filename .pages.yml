@@ -88,7 +88,8 @@ content:
           - name: src
             label: Selecionar fotografia
             type: image
-            media: images
+            options:
+              media: images
           - name: alt
             label: Texto alternativo
             type: text
@@ -142,7 +143,8 @@ content:
               - name: image
                 label: Fotografia opcional
                 type: image
-                media: images
+                options:
+                  media: images
               - name: image_alt
                 label: Texto alternativo da fotografia
                 type: text
@@ -158,7 +160,8 @@ content:
                   - name: src
                     label: Fotografia
                     type: image
-                    media: images
+                    options:
+                      media: images
                   - name: alt
                     label: Texto alternativo
                     type: text
@@ -219,6 +222,22 @@ content:
                 type: boolean
                 required: false
 
+      - name: primaryNavigation
+        label: Navegação técnica (preservada)
+        type: string
+        list: true
+        readonly: true
+        hidden: true
+      - name: navigationGroups
+        label: Grupos técnicos (preservados)
+        type: object
+        readonly: true
+        hidden: true
+        fields:
+          - name: pesquisas
+            type: string
+            list: true
+
   - name: publications
     label: Publicações — blogue
     type: collection
@@ -229,8 +248,10 @@ content:
       - README.md
     view:
       primary: title
-      sort: date
-      order: desc
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
       search:
         - title
         - summary
@@ -278,7 +299,8 @@ content:
       - name: image
         label: Imagem opcional
         type: image
-        media: images
+        options:
+          media: images
         required: false
       - name: image_alt
         label: Texto alternativo da imagem
@@ -347,7 +369,8 @@ content:
         required: true
 
 settings:
-  content: true
+  content:
+    merge: true
   commit:
     identity: user
     templates:
