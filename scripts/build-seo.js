@@ -29,8 +29,8 @@ function buildSEO() {
   const urls = [''];
   for (const s of sections.filter(s => s.id !== 'escritos')) {
     const url=routes[s.id];
-    const titles={trajetoria:'rumos & habilidades — Raffael Baptista | educação digital',projetos:'portfólio de Raffael Baptista — educação e tecnologia',contato:'contato — Raffael Baptista'};
-    const descriptions={trajetoria:'Formação em educação digital e popular, inclusão digital, design instrucional e autonomia digital com Raffael Baptista, na Baixada Fluminense.',projetos:'Portfólio de Raffael Baptista: oficinas, projetos, palestras e publicações sobre educação digital, racismo algorítmico e território.',contato:'Entre em contato com Raffael Baptista para colaborações em educação digital, formação, tecnologia e autonomia digital.'};
+    const titles={trajetoria:'rumos & habilidades — Rafael Ramires Baptista | educação digital',projetos:'portfólio de Rafael Ramires Baptista — educação e tecnologia',contato:'contato — Rafael Ramires Baptista'};
+    const descriptions={trajetoria:'Formação em educação digital e popular, inclusão digital, design instrucional e autonomia digital com Rafael Ramires Baptista, na Baixada Fluminense.',projetos:'Portfólio de Rafael Ramires Baptista: oficinas, projetos, palestras e publicações sobre educação digital, racismo algorítmico e território.',contato:'Entre em contato com Rafael Ramires Baptista para colaborações em educação digital, formação, tecnologia e autonomia digital.'};
     fs.mkdirSync(path.join(root,url),{recursive:true});
     fs.writeFileSync(path.join(root,url,'index.html'),page(titles[s.id] || s.label + ' — ' + site.identity.name,url,sectionBody(s),descriptions[s.id] || s.response));
     urls.push(url);
@@ -48,10 +48,10 @@ function buildSEO() {
     ['pesquisa e produção de conteúdo', 'pesquisa territorial, escrita, relatoria e documentação técnica e pedagógica.'],
   ];
   const timelineResume = entries => `<ol class="timeline resume-timeline">${entries.map(x => `<li><article><time datetime="${e(x.date || '')}">${e(x.period || x.date || '')}</time><h2>${e(x.title)}</h2><p>${e(x.description)}</p>${x.links?.length ? `<div class="timeline-links">${x.links.map(link).join('')}</div>` : ''}</article></li>`).join('')}</ol>`;
-  const resumeDescription = 'Currículo de Raffael Baptista: educador de tecnologia, designer instrucional, analista de projetos e suporte técnico, com trajetória em educação digital e inclusão na Baixada Fluminense.';
+  const resumeDescription = 'Currículo de Rafael Ramires Baptista: educador de tecnologia, designer instrucional, analista de projetos e suporte técnico, com trajetória em educação digital e inclusão na Baixada Fluminense.';
   const resumeBody = `<p class="resume-lead">educador de tecnologia com trajetória que aproxima educação, autonomia digital e território. reúne experiência em formação, suporte técnico, desenho de aprendizagem, pesquisa e realização de projetos na Baixada Fluminense e em colaboração com organizações.</p><div class="resume-toolbar"><button class="resume-button print-button" type="button" onclick="window.print()">imprimir currículo</button><a class="resume-button" href="/${routes.curriculo}raffael-baptista.pdf" download>baixar versão em PDF</a></div><section><h2>áreas de atuação</h2><ul class="resume-roles">${roleCards.map(([title,description])=>`<li><h3>${e(title)}</h3><p>${e(description)}</p></li>`).join('')}</ul></section><section><h2>competências e serviços</h2><ul>${(trajectory?.reading?.points || []).map(x=>`<li>${e(x)}</li>`).join('')}</ul></section><section><h2>experiência, projetos e publicações</h2><p>trajetória cronológica baseada nas experiências e produções apresentadas no portfólio público.</p>${timelineResume(portfolio?.timeline || [])}</section><section class="resume-contact"><h2>contato</h2><p>${contactEmail ? `<a href="${e(contactEmail.url)}">${e(contactEmail.address)}</a>` : ''}${contactWhatsapp ? ` · <a href="${e(contactWhatsapp.url)}">WhatsApp</a>` : ''}</p></section><p class="resume-back"><a href="/${routes.projetos}">voltar ao portfólio</a></p>`;
   fs.mkdirSync(path.join(root, routes.curriculo), { recursive: true });
-  fs.writeFileSync(path.join(root, routes.curriculo, 'index.html'), page('currículo — Raffael Baptista | educação, projetos e tecnologia', routes.curriculo, resumeBody, resumeDescription));
+  fs.writeFileSync(path.join(root, routes.curriculo, 'index.html'), page('currículo — Rafael Ramires Baptista | educação, projetos e tecnologia', routes.curriculo, resumeBody, resumeDescription));
   urls.push(routes.curriculo);
   if(posts.length) urls.push('posts/',...posts.map(p=>'posts/'+p.slug+'.html'));
   let home=fs.readFileSync(path.join(root,'index.html'),'utf8');
@@ -64,7 +64,7 @@ function buildSEO() {
   fs.writeFileSync(path.join(root,'robots.txt'),`User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${base}sitemap.xml\n`);
   const references=site.paths.flatMap(s=>(s.timeline||[]).flatMap(t=>(t.links||[]).filter(l=>/^https:\/\//.test(l.url)).map(l=>`- [${t.title}: ${l.label}](${l.url})`)));
   fs.writeFileSync(path.join(root,'llms.txt'),`# ${site.identity.name}\n\n> ${site.seo.description}\n\n${site.introduction}\n\n## Páginas\n${sections.map(s=>`- [${s.label}](${absolute(routes[s.id])})`).join('\n')}\n- [currículo](${absolute(routes.curriculo)})\n\n## Temas públicos\n${site.seo.topics.join(', ')}.\n\n## Publicações e fontes externas\n${references.join('\n')}\n\n## Textos e registros publicados\n${posts.map(p=>`- [${p.title}](${absolute("posts/"+p.slug+".html")})`).join('\n')}\n`);
-  fs.writeFileSync(path.join(root,'404.html'),page('página não encontrada','404.html','<p>este endereço não foi encontrado. volte ao início para continuar.</p>','Página não encontrada no site de Raffael Baptista.',true).replaceAll('href="../','href="/').replaceAll('src="../','src="/'));
+  fs.writeFileSync(path.join(root,'404.html'),page('página não encontrada','404.html','<p>este endereço não foi encontrado. volte ao início para continuar.</p>','Página não encontrada no site de Rafael Ramires Baptista.',true).replaceAll('href="../','href="/').replaceAll('src="../','src="/'));
   console.log(`Generated SEO metadata, ${urls.length} sitemap URLs and static sections.`);
 }
 if(require.main===module)buildSEO();
