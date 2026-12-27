@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { metadata } = require("./seo");
+const { metadata, readSite, absolute } = require("./seo");
 const yaml = require("js-yaml");
 const { renderDocument, safeAsset } = require("./markdown");
 
@@ -28,6 +28,7 @@ function parsePost(filePath) {
     if (data.media != null && !Array.isArray(data.media)) throw new Error(`Mídias inválidas: ${filePath}`);
     if (data.image && !safeAsset(data.image)) throw new Error(`Imagem de capa inválida: ${filePath}`);
     if (data.image && !String(data.image_alt || "").trim()) throw new Error(`Descrição alternativa da capa ausente: ${filePath}`);
+    if (data.authors != null && (!Array.isArray(data.authors) || data.authors.some(v => typeof v !== "string" || !v.trim()))) throw new Error(`Autoria inválida: ${filePath}`);
     if (data.categories != null && (!Array.isArray(data.categories) || data.categories.some(v => typeof v !== "string"))) throw new Error(`Categorias inválidas: ${filePath}`);
   }
   return { ...data, body: match[2].trim(), source: filePath };
@@ -139,6 +140,17 @@ function renderIndex(posts) {
 ${renderCards(posts)}`, 1, {url:"posts/", description:"Escritos de Rafael Ramires Baptista sobre educação, tecnologia e território.", schemaType:"CollectionPage", noindex:posts.length === 0});
 }
 
+function citationFor(post) {
+  const authors = post.authors?.length ? post.authors : [readSite().identity.name];
+  const format = name => {
+    const parts = name.trim().split(/\s+/);
+    return parts.length > 1 ? parts.pop().toLocaleUpperCase("pt-BR") + ", " + parts.join(" ") : parts[0].toLocaleUpperCase("pt-BR");
+  };
+  const reference = authors.map(format).join("; ") + ". " + post.title + (/[.!?]$/.test(post.title) ? "" : ".") + " Jardim Digital, " + post.date.slice(0,4) + ". Disponível em: " + absolute("posts/" + post.slug + ".html") + ". Acesso em: [data da consulta].";
+  const label = post.section === "midia" ? "Como citar este registro" : "Como citar este texto";
+  const note = post.section === "midia" ? "<p>Esta referência cita o registro no Jardim Digital, não a publicação de origem. Para citar o trabalho original, consulte a fonte indicada acima.</p>" : "";
+  return '<section class="article-citation" aria-labelledby="citation-heading"><h2 id="citation-heading">' + label + '</h2><p>Referência sugerida (ABNT)</p><p data-citation>' + escapeHtml(reference) + '</p>' + note + '<button type="button" data-copy-citation hidden>Copiar referência</button><p role="status" data-citation-status></p></section>';
+}
 function renderPost(post) {
   const image = post.image ? `<img class="post-image" src="../${escapeHtml(post.image.replace(/^\/+/, ""))}" alt="${escapeHtml(post.image_alt || "")}">` : "";
   const doc = renderDocument(post.body);
@@ -163,6 +175,7 @@ function renderPost(post) {
   ${toc}
   <div class="post-body">${doc.html}</div>
   ${renderMedia(post)}
+  ${citationFor(post)}
 </article>
 <details class="reader-notes reader-secondary"><summary>Minhas anotações e marcadores (neste dispositivo)</summary><p>As notas ficam no seu navegador. Não são enviadas ao site.</p><label>Nota de leitura <textarea data-reader-note rows="5" maxlength="10000"></textarea></label><p><button type="button" data-save-note>Salvar nota</button> <button type="button" data-add-bookmark>Marcar posição atual</button> <button type="button" data-export-notes>Exportar notas e marcadores (.md)</button></p><p data-note-status role="status"></p><ul data-bookmarks></ul></details>
 <p class="reader-secondary reader-download"><a href="downloads/${escapeHtml(post.slug)}.md" download>Baixar texto em Markdown</a> · <a class="post-back" href="../">voltar ao início</a></p>
