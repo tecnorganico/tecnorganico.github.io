@@ -31,6 +31,8 @@ test("offers the eleven confirmed kinds of work without internal notes", async (
 test("presents an accessible timeline with real photographs and a video link", async ({ page }, testInfo) => {
   await page.goto("/#projetos");
   const timeline = page.locator(".timeline");
+  await expect(page.locator(".portfolio-archive")).not.toHaveAttribute("open","");
+  await page.locator(".portfolio-archive > summary").click();
   await expect(timeline.locator("article")).toHaveCount(entries.length);
   for (const time of await timeline.locator("time").all()) {
     expect(await time.textContent()).toMatch(/^\d{4}(?:–\d{4})?$/);
@@ -64,4 +66,21 @@ test("shows full public identity and a correctly labelled citation for a clippin
   await expect(page.locator("[data-citation]")).toContainText("https://tecnorganico.github.io/posts/midia-afro-tv-novembro-negro-ia.html");
   await expect(page.getByRole("button", {name:"Copiar referência"})).toBeVisible();
   await expect(page.locator(".article-citation")).toContainText("não a publicação de origem");
+});
+
+test("curated portfolio highlights and archive stay consistent with static route", async ({page})=>{
+  const site=require("../content/site.json");
+  await page.goto("/");
+  await page.getByRole("button",{name:"sobre e portfólio"}).click();
+  for(const route of ["dynamic","static"]){
+    if(route==="static")await page.goto("/portfolio/");
+    await expect(page.locator(".portfolio-paper")).toBeVisible();
+    await expect(page.locator(".portfolio-highlight")).toHaveCount(3);
+    await expect(page.locator(".portfolio-paper")).toContainText(site.curatedVisual.aboutTitle);
+    await expect(page.locator(".about-photo")).toHaveAttribute("alt",site.curatedVisual.aboutPhoto.alt);
+    await expect(page.locator(".portfolio-archive")).not.toHaveAttribute("open","");
+    await expect(page.locator(".timeline article")).toHaveCount(entries.length);
+    await expect(page.getByRole("link",{name:"Ver currículo completo"})).toBeVisible();
+    await expect(page.getByRole("link",{name:"Fale comigo",exact:true}).first()).toBeVisible();
+  }
 });

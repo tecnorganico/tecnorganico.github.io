@@ -198,28 +198,99 @@ function createTimeline(entries) {
   return section;
 }
 
+function curatedPicture(photo, className, sizes, deferLarge=false) {
+  const image = document.createElement("img");
+  image.className = className;
+  image.src = photo.src;
+  image.alt = photo.alt || "";
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.fetchPriority = "low";
+  if (className === "home-photo") { image.width=360; image.height=190; }
+  else { image.width=208; image.height=260; }
+  if (photo.large && !directMode) {
+    const widths=className === "home-photo" ? [360,720] : [208,416];
+    image.srcset=photo.src+" "+widths[0]+"w, "+photo.large+" "+widths[1]+"w";
+    image.sizes=sizes;
+  }
+  return image;
+}
+function createHomePhoto(photo) {
+  const figure=document.createElement("figure");
+  figure.className="message message-received photo-message";
+  figure.append(curatedPicture(photo,"home-photo","(max-width: 600px) 360px, 620px"));
+  if(photo.caption || photo.credit){
+    const caption=document.createElement("figcaption");
+    caption.textContent=[photo.caption,photo.credit].filter(Boolean).join(" · ");
+    figure.append(caption);
+  }
+  return figure;
+}
+function createPortfolio(path) {
+  const visual=state.content.curatedVisual || {};
+  const trajectory=state.content.paths.find(p=>p.id==="trajetoria");
+  const article=document.createElement("article");
+  article.className="portfolio-paper";
+  const top=document.createElement("header");
+  top.className="portfolio-intro";
+  const copy=document.createElement("div");
+  const tag=document.createElement("p");tag.className="portfolio-tag";tag.textContent="Baixada Fluminense";
+  const title=document.createElement("h2");title.textContent=visual.aboutTitle || path.label;
+  const intro=document.createElement("p");intro.textContent=visual.aboutIntro || state.content.introduction;
+  copy.append(tag,title,intro);
+  top.append(copy);
+  if(visual.aboutPhoto?.src){const fig=document.createElement("figure");fig.className="portfolio-portrait";fig.append(curatedPicture(visual.aboutPhoto,"about-photo","(max-width: 600px) 130px, 208px"));if(visual.aboutPhoto.credit){const credit=document.createElement("figcaption");credit.textContent=visual.aboutPhoto.credit;fig.append(credit);}top.append(fig);}
+  article.append(top);
+  const h=document.createElement("h3");h.className="portfolio-subheading";h.textContent="Alguns trabalhos";article.append(h);
+  for(const item of visual.highlights || []){
+    const section=document.createElement("section");section.className="portfolio-highlight";
+    const tag=document.createElement("p");tag.className="portfolio-tag";tag.textContent=item.tag;
+    const title=document.createElement("h4");title.textContent=item.title;
+    const summary=document.createElement("p");summary.textContent=item.summary;
+    section.append(tag,title,summary);
+    if(item.url){const a=document.createElement("a");a.href=item.url;a.textContent=item.label || "Abrir referência";section.append(a);}
+    article.append(section);
+  }
+  const actions=document.createElement("p");actions.className="portfolio-actions";
+  const contact=document.createElement("a");contact.href="contato/";contact.className="portfolio-contact";contact.textContent="Fale comigo";
+  const cv=document.createElement("a");cv.href="curriculo/";cv.textContent="Ver currículo completo";
+  actions.append(contact,cv);article.append(actions);
+  const archive=document.createElement("details");archive.className="portfolio-archive";
+  const summary=document.createElement("summary");summary.textContent="Ver todos os trabalhos e registros ("+(path.timeline||[]).length+")";archive.append(summary);
+  const fullBio=document.createElement("p");fullBio.className="portfolio-full-bio";fullBio.textContent=state.content.introduction;archive.append(fullBio);
+  if(trajectory?.reading){const panel=createReadingPanel(trajectory.reading);panel.querySelector(".back-link")?.remove();archive.append(panel);}
+  if(path.timeline?.length)archive.append(createTimeline(path.timeline));
+  for(const link of [...(trajectory?.links||[]),...(path.links||[])])archive.append(createLinkMessage(link));
+  article.append(archive);
+  const back=document.createElement("a");back.className="back-link portfolio-back";back.href="./";back.textContent="voltar à conversa";
+  back.addEventListener("click",event=>{event.preventDefault();navigate("home",{focus:true});});
+  article.append(back);
+  return article;
+}
 function renderHome() {
   const welcome = createMessage(state.content.greeting);
   const introduction = document.createElement("p");
-  introduction.textContent = state.content.introduction;
+  introduction.textContent = state.content.curatedVisual?.homeIntro || state.content.introduction;
   welcome.append(introduction);
   conversation.replaceChildren(welcome, createNerdMessage());
+  if(state.content.curatedVisual?.homePhoto?.src) conversation.append(createHomePhoto(state.content.curatedVisual.homePhoto));
   renderChoices();
   document.querySelector(".navigation-hint").textContent = "escolha um caminho para continuar.";
   updateCurrentNavigation("home");
 }
 
 function renderPath(path) {
+  if(path.id==="projetos") {
+    conversation.replaceChildren(createPortfolio(path));
+    renderChoices();
+    document.querySelector(".navigation-hint").textContent="você pode mudar de assunto a qualquer momento.";
+    updateCurrentNavigation(path.id);
+    return;
+  }
   conversation.replaceChildren(
     createMessage(path.label, "sent"),
     createMessage(path.response),
   );
-  if (path.id === "projetos") {
-    conversation.append(createResumeMessage());
-    const trajectory=state.content.paths.find(p=>p.id==="trajetoria");
-    if(trajectory.reading && (trajectory.reading.title || trajectory.reading.text || trajectory.reading.points?.length))conversation.append(createReadingPanel(trajectory.reading));
-    for(const item of trajectory.links || [])conversation.append(createLinkMessage(item));
-  }
   if (path.reading && (path.reading.title || path.reading.text || path.reading.points?.length)) conversation.append(createReadingPanel(path.reading));
   if (path.timeline?.length) conversation.append(createTimeline(path.timeline));
   const group=state.content.navigationGroups[path.id] || [];
@@ -269,6 +340,7 @@ function renderChoices(){
 
 function updateCurrentNavigation(id) {
   state.currentRoute = id;
+  document.querySelectorAll("[data-site-subtitle]").forEach(element=>{element.textContent=id==="projetos"?"sobre e portfólio":state.content.identity.subtitle;});
   const parent=id==="trajetoria" ? "projetos" : Object.keys(state.content.navigationGroups).find(key=>state.content.navigationGroups[key].includes(id));
   const current=parent || id;
   const home=document.querySelector('[data-nav="home"]');
@@ -332,8 +404,10 @@ async function start() {
     });
     document.querySelectorAll("[data-site-photo]").forEach((element) => {
       // Keep the compact build-time avatar; change it only for another profile photo.
-      const expected = state.content.photo.src.replace(/^\/+/, "");
-      if (expected !== "assets/media/raffael-baptista.jpeg") element.src = state.content.photo.src;
+      const thumb=state.content.curatedVisual?.avatarSmall;
+      const expected=state.content.photo.src;
+      const src=thumb?.profileSource===expected && thumb.src ? thumb.src : expected;
+      if(element.getAttribute("src")!==src)element.src=src;
       element.alt = state.content.photo.alt;
     });
     renderHome();
@@ -360,6 +434,11 @@ const directRoutes = {
 };
 const directMode = navigator.connection?.saveData === true ||
   ["slow-2g", "2g"].includes(navigator.connection?.effectiveType);
+if(!directMode)document.querySelectorAll("img[data-large-src]").forEach(image=>{
+  if(!image.dataset.largeSrc)return;
+  image.srcset=image.getAttribute("src")+" 360w, "+image.dataset.largeSrc+" 720w";
+  image.sizes="(max-width: 600px) 360px, 620px";
+});
 let loading;
 function ensureConversation() {
   if (state.content) return Promise.resolve(true);

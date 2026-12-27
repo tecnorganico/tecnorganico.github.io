@@ -65,9 +65,9 @@ content:
         type: string
         description: Texto exibido na primeira mensagem da conversa.
       - name: introduction
-        label: Biografia de abertura
+        label: Biografia completa
         type: text
-        description: Biografia curta exibida na apresentação inicial.
+        description: Biografia completa da identidade pública, usada também nos metadados. A introdução curta da conversa é editada na curadoria visual.
       - name: identity
         label: Nome e assinaturas
         type: object
@@ -96,6 +96,104 @@ content:
           - name: credit
             label: Crédito da fotografia
             type: text
+            required: false
+      - name: curatedVisual
+        label: Curadoria visual e portfólio
+        type: object
+        fields:
+          - name: avatarSmall
+            label: Miniatura de perfil otimizada
+            type: object
+            fields:
+              - name: src
+                type: image
+                label: Miniatura
+                options:
+                  media: images
+                required: false
+              - name: profileSource
+                type: string
+                label: Arquivo de perfil correspondente
+                required: false
+                description: Se a foto principal mudar, atualize esta correspondência para associar nova miniatura.
+          - name: homeIntro
+            type: text
+            label: Introdução curta da conversa
+          - name: homePhoto
+            type: object
+            label: Foto de abertura
+            fields:
+              - name: src
+                type: image
+                label: Versão pequena
+                options:
+                  media: images
+              - name: large
+                type: image
+                label: Versão maior opcional
+                options:
+                  media: images
+                required: false
+              - name: alt
+                type: text
+                label: Texto alternativo
+              - name: caption
+                type: text
+                label: Legenda
+              - name: credit
+                type: text
+                label: Crédito confirmado
+                required: false
+          - name: aboutTitle
+            type: string
+            label: Título editorial do Sobre
+          - name: aboutIntro
+            type: text
+            label: Apresentação breve do Sobre
+          - name: aboutPhoto
+            type: object
+            label: Retrato do Sobre
+            fields:
+              - name: src
+                type: image
+                label: Versão pequena
+                options:
+                  media: images
+              - name: large
+                type: image
+                label: Versão maior opcional
+                options:
+                  media: images
+                required: false
+              - name: alt
+                type: text
+                label: Texto alternativo
+              - name: credit
+                type: text
+                label: Crédito confirmado
+                required: false
+          - name: highlights
+            type: object
+            label: Trabalhos em destaque
+            list: true
+            fields:
+              - name: tag
+                type: string
+                label: Área de atuação
+              - name: title
+                type: string
+                label: Nome do trabalho
+              - name: summary
+                type: text
+                label: Atuação e contexto
+              - name: url
+                type: string
+                label: Fonte verificável
+                required: false
+              - name: label
+                type: string
+                label: Texto do link
+                required: false
       - name: paths
         label: Seções da conversa
         type: object

@@ -76,3 +76,35 @@ html[data-portal-font]:not([data-portal-font="default"]) button{font-family:inhe
 .chat-header > div:last-child,.message,.choice-button,.reading-panel,.post-main{min-width:0;overflow-wrap:anywhere}
 .identity-name{font-size:clamp(1.25rem, 4vw, 1.65rem);line-height:1.3}
 .message p + p,.post-main p + p{margin-block-start:1em}
+
+
+/* Personal photography belongs in the conversation; editorial portfolio does
+   not repeat the chat bubbles or hide the original historical archive. */
+.photo-message{width:min(620px,94%);max-width:94%;margin:0 0 1rem;padding:.35rem;border-radius:3px var(--chat-raio) var(--chat-raio) var(--chat-raio)}
+.photo-message .home-photo{display:block;width:100%;height:auto;aspect-ratio:2.5/1;object-fit:cover;object-position:center 53%;border-radius:2px .65rem 2px 2px}
+.photo-message figcaption{padding:.55rem .65rem;line-height:1.5}
+.portfolio-paper{background:var(--chat-painel);color:var(--chat-texto);padding:clamp(1rem,4vw,2rem);border:1px solid var(--chat-borda);border-radius:.4rem;min-width:0;overflow-wrap:anywhere}
+.portfolio-static{max-width:900px;padding-block:1.5rem 3rem}
+.portfolio-static-header{padding-inline:max(1rem, calc((100% - 860px)/2))}
+.portfolio-static-header .identity-name{font-size:1.25rem}
+.portfolio-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,27%);gap:clamp(.75rem,3vw,1.5rem);align-items:center;padding-bottom:1.25rem;border-bottom:1px solid var(--chat-borda)}
+.portfolio-intro h1,.portfolio-intro h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-size:clamp(1.65rem,4.8vw,2.4rem);font-weight:600;letter-spacing:-.015em;margin:.3rem 0 .75rem}
+.portfolio-intro p,.portfolio-highlight p{margin:.35rem 0}
+.portfolio-tag{font-size:.85rem;font-weight:700;color:var(--chat-secundario);letter-spacing:.045em;text-transform:uppercase}
+.portfolio-portrait{margin:0;width:100%}
+.portfolio-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 45%}
+.portfolio-portrait figcaption{font-size:.8rem;color:var(--chat-secundario)}
+.portfolio-subheading{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.5rem;line-height:1.25;margin:1.3rem 0 .5rem}
+.portfolio-highlight{padding:.9rem 0;border-bottom:1px solid var(--chat-borda)}
+.portfolio-highlight h3,.portfolio-highlight h4{font-size:1.15rem;margin:.2rem 0 .35rem;line-height:1.35}
+.portfolio-highlight a,.portfolio-actions a,.portfolio-back{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em;max-width:100%}
+.portfolio-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1rem;margin:1.15rem 0}
+.portfolio-contact{background:var(--chat-cabecalho);color:#fff;padding:.5rem .9rem;border-radius:.4rem;font-weight:700}
+.portfolio-archive{border-top:1px solid var(--chat-borda);border-bottom:1px solid var(--chat-borda);margin-top:1rem;padding:.2rem 0}
+.portfolio-archive summary{cursor:pointer;font-weight:700;min-height:44px;padding:.6rem 0}
+.portfolio-archive .reading-panel{border:0;padding:0;margin:1rem 0;background:transparent}
+.portfolio-archive .portfolio-panel{padding:0}
+.portfolio-back{margin-top:.75rem}
+@media(max-width:600px){.photo-message .home-photo{aspect-ratio:1.9/1}.portfolio-paper{padding:1rem}.portfolio-intro{grid-template-columns:minmax(0,1fr) 104px}}
+@media(max-width:350px){.portfolio-intro{grid-template-columns:1fr}.portfolio-portrait{width:min(130px,50%)}}
+html[data-portal-font]:not([data-portal-font="default"]) .portfolio-intro h1,html[data-portal-font]:not([data-portal-font="default"]) .portfolio-intro h2,html[data-portal-font]:not([data-portal-font="default"]) .portfolio-subheading{font-family:inherit}

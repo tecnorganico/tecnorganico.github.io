@@ -7,9 +7,9 @@
     "signature": "autonomia digital se faz em coletivo"
   },
   "photo": {
-    "src": "/assets/media/raffael-baptista.jpeg",
-    "alt": "Rafael Ramires Baptista sorrindo, de óculos, diante de um fundo laranja. Fotografia autoral de Rafael Ramires Baptista, editada utilizando GPT-5.1.",
-    "credit": "Fotografia de Rafael Ramires Baptista."
+    "src": "/assets/media/raffael-avatar-512.jpg",
+    "alt": "Rafael em retrato ao ar livre, com um notebook junto à cabeça.",
+    "credit": ""
   },
   "paths": [
     {
@@ -598,6 +598,51 @@
       "academicas",
       "caderno",
       "escritos"
+    ]
+  },
+  "curatedVisual": {
+    "avatarSmall": {
+      "src": "/assets/media/raffael-avatar-112.webp",
+      "profileSource": "/assets/media/raffael-avatar-512.jpg"
+    },
+    "homeIntro": "sou pesquisador, educador e técnico em informática, mestrando em Humanidades Digitais. escrevo a partir da Baixada Fluminense e investigo educação, autonomia e vulnerabilidade digital.",
+    "homePhoto": {
+      "src": "/assets/media/raffael-jardim-360.webp",
+      "large": "/assets/media/raffael-jardim-720.webp",
+      "alt": "Rafael sentado numa cadeira no jardim, ao lado de um notebook e plantas.",
+      "caption": "por aqui reúno pesquisas, escritos, materiais de ensino e trabalhos.",
+      "credit": ""
+    },
+    "aboutTitle": "Educação, pesquisa e tecnologia",
+    "aboutIntro": "Trabalho com educação digital, pesquisa e cuidados digitais. Minha trajetória reúne formação, projetos e autonomia tecnológica.",
+    "aboutPhoto": {
+      "src": "/assets/media/raffael-sobre-208.webp",
+      "large": "/assets/media/raffael-sobre-416.webp",
+      "alt": "Rafael sentado numa cadeira azul em frente a uma parede amarela.",
+      "credit": ""
+    },
+    "highlights": [
+      {
+        "tag": "Pesquisa e participação",
+        "title": "Geração Cidadã de Dados",
+        "summary": "Mediação da mesa “Tecnologias e ferramentas de trabalho com dados”, no I Seminário de Geração Cidadã de Dados (2023), como integrante da InfoCria.",
+        "url": "https://datalabe.org/i-seminario-de-geracao-cidada-de-dados/",
+        "label": "Ver programação do seminário"
+      },
+      {
+        "tag": "Educação e território",
+        "title": "WikiFavelas / Fiocruz",
+        "summary": "Pesquisa, oficinas e produção de conteúdo para o Dicionário de Favelas Marielle Franco, incluindo publicações colaborativas.",
+        "url": "https://outraspalavras.net/movimentoserebeldias/quando-a-comunidade-faz-ciencia-sobre-si/",
+        "label": "Ler artigo em coautoria"
+      },
+      {
+        "tag": "Trabalho técnico",
+        "title": "Estetipop",
+        "summary": "Recuperação e organização do site, documentação técnica e orientação da equipe para autonomia editorial.",
+        "url": "https://estetipop.com.br/",
+        "label": "Visitar o site Estetipop"
+      }
     ]
   }
 }
