@@ -68,6 +68,15 @@ test('new articles receive their own SEO and public author without exposing draf
   expect(html).toContain('BlogPosting');
   expect(html).toContain('property="og:type" content="article"');
   expect(fs.existsSync(path.join(output,'fixture-rascunho.html'))).toBe(false);
+  const markdown=fs.readFileSync(path.join(output,'downloads','fixture-publicada.md'));
+  expect(markdown.equals(fs.readFileSync(path.resolve('tests/fixtures/posts/published-fixture.md')))).toBe(true);
+  const offline=fs.readFileSync(path.join(output,'downloads','fixture-publicada.html'),'utf8');
+  expect(offline).toContain('Como citar este texto');
+  expect(offline).toContain('Versão leve para leitura offline');
+  expect(offline).not.toMatch(/<script\b|<img\b|<iframe\b|<link\b[^>]*rel="stylesheet"/i);
+  expect(offline).toContain('name="robots" content="noindex,follow"');
+  expect(fs.existsSync(path.join(output,'downloads','fixture-rascunho.md'))).toBe(false);
+  expect(fs.existsSync(path.join(output,'downloads','fixture-rascunho.html'))).toBe(false);
 });
 
 test.describe('static page accessibility', () => {
@@ -80,4 +89,23 @@ test.describe('static page accessibility', () => {
       expect(await page.locator('body').evaluate(b=>b.scrollWidth<=b.clientWidth)).toBe(true);
     }
   });
+});
+
+
+test('exposes downloadable copies and machine-readable descriptions without Javascript', async ({page,request}) => {
+  const posts=require('../scripts/build-posts').publicPosts();
+  const post=posts[0];
+  if(!post)return;
+  await page.goto('/posts/'+post.slug+'.html');
+  await expect(page.getByRole('link',{name:'Baixar texto em Markdown'})).toHaveAttribute('download','');
+  await expect(page.getByRole('link',{name:'Baixar HTML leve para leitura offline'})).toHaveAttribute('download','');
+  const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+  const article=graph.find(n=>n['@type']==='BlogPosting');
+  expect(article.description).toBeTruthy();
+  expect(article.encoding.map(e=>e.encodingFormat)).toEqual(['text/markdown','text/html']);
+  expect((await request.get('/posts/downloads/'+post.slug+'.html')).ok()).toBe(true);
+  expect((await request.get('/posts/downloads/'+post.slug+'.md')).ok()).toBe(true);
+  const llms=await (await request.get('/llms.txt')).text();
+  expect(llms).toContain(post.summary);
+  expect(llms).toContain(base+'posts/downloads/'+post.slug+'.md');
 });
