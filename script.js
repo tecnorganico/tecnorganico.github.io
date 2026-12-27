@@ -219,10 +219,10 @@ function renderPath(path) {
   if (path.id === "projetos") {
     conversation.append(createResumeMessage());
     const trajectory=state.content.paths.find(p=>p.id==="trajetoria");
-    if(trajectory.reading)conversation.append(createReadingPanel(trajectory.reading));
+    if(trajectory.reading && (trajectory.reading.title || trajectory.reading.text || trajectory.reading.points?.length))conversation.append(createReadingPanel(trajectory.reading));
     for(const item of trajectory.links || [])conversation.append(createLinkMessage(item));
   }
-  if (path.reading) conversation.append(createReadingPanel(path.reading));
+  if (path.reading && (path.reading.title || path.reading.text || path.reading.points?.length)) conversation.append(createReadingPanel(path.reading));
   if (path.timeline?.length) conversation.append(createTimeline(path.timeline));
   const group=state.content.navigationGroups[path.id] || [];
   if(group.length){
