@@ -314,3 +314,8 @@
 .reader-page .post-main{padding-bottom:0}
 @media(max-width:600px){.reader-controls{max-height:30vh;gap:.6rem}.reader-controls label{flex:1 1 45%}.reader-controls .reader-remember{flex-basis:100%}}
 @media print{.reader-settings{display:none!important}}
+
+
+.article-citation { margin-block: 2rem; padding-block-start: 1rem; border-block-start: 1px solid currentColor; }
+.article-citation [data-citation] { overflow-wrap: anywhere; user-select: text; }
+.article-citation [role="status"]:empty { margin: 0; }
