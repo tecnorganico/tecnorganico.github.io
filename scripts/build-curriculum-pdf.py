@@ -165,7 +165,7 @@ def make_pdf(pages):
     output.extend(f"xref\n0 {len(objects)}\n0000000000 65535 f \n".encode())
     for offset in offsets[1:]:
         output.extend(f"{offset:010d} 00000 n \n".encode())
-    output.extend(f"trailer\n<< /Size {len(objects)} /Root 1 0 R /Info << /Title {pdf_string('Currículo de Raffael Baptista')} /Author {pdf_string('Raffael Baptista')} >> >>\nstartxref\n{xref}\n%%EOF\n".encode("cp1252", errors="replace"))
+    output.extend(f"trailer\n<< /Size {len(objects)} /Root 1 0 R /Info << /Title {pdf_string('Currículo de Rafael Ramires Baptista')} /Author {pdf_string('Rafael Ramires Baptista')} >> >>\nstartxref\n{xref}\n%%EOF\n".encode("cp1252", errors="replace"))
     OUTPUT.write_bytes(output)
 
 
@@ -174,7 +174,7 @@ def main():
     parser.feed(SOURCE.read_text(encoding="utf-8"))
     data = parser.data
     layout = Layout()
-    layout.text("Raffael Baptista", size=23, font="F2", color=GREEN, line_gap=1)
+    layout.text("Rafael Ramires Baptista", size=23, font="F2", color=GREEN, line_gap=1)
     layout.text("currículo profissional · educação, projetos e tecnologia", size=11, font="F2", color=MUTED, line_gap=7)
     layout.text(data.get("summary", ""), size=10.5, line_gap=9)
     layout.heading("áreas de atuação")

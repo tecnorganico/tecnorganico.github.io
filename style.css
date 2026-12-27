@@ -13,21 +13,6 @@
   --focus: #bb4d2f;
 }
 
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("assets/IBMPlexSans-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("assets/IBMPlexSans-Medium.ttf") format("truetype");
-  font-weight: 500 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root[data-theme="night"] {
   --chat-fundo: #17221d;
   --chat-painel: #22332c;
@@ -63,8 +48,9 @@ body {
   overflow-x: hidden;
   background: var(--chat-fundo);
   color: var(--chat-texto);
-  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-  line-height: 1.55;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  font-size: 1rem;
 }
 button, a { font: inherit; }
 a { color: inherit; }
@@ -150,7 +136,7 @@ button:focus-visible, a:focus-visible {
 .identity-name, .identity-status { margin: 0; }
 .identity-name { font-weight: 700; }
 .identity-status { font-size: 13px; opacity: .85; }
-.identity-subtitle { margin: 0; font-size: 13px; opacity: .9; }
+.identity-subtitle { margin: 0; font-size: .9rem; opacity: .9; }
 .mobile-theme-toggle { display: none; margin-left: auto; padding: 7px 11px; border-color: rgb(255 255 255 / 45%); color: #fff; }
 .conversation { padding: 32px clamp(20px, 7vw, 100px); }
 .conversation-inner { width: min(760px, 100%); margin: 0 auto; }

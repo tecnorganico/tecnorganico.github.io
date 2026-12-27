@@ -23,9 +23,7 @@ const files = [
 ];
 const assetFiles = [
   "assets/media/raffael-baptista.jpeg",
-  "assets/IBMPlexSans-Medium.ttf",
-  "assets/IBMPlexSans-Regular.ttf",
-  "assets/OFL.txt",
+  "assets/media/raffael-baptista-avatar.jpg",
 ];
 
 function copy(source, destination) {
@@ -76,6 +74,29 @@ function prepareSite() {
   copy(path.join(root, "curriculo", "raffael-baptista.pdf"), path.join(outputDir, "curriculo", "raffael-baptista.pdf"));
 
   fs.cpSync(path.join(root, "posts"), path.join(outputDir, "posts"), { recursive: true });
+
+  // A small derivative is only used for the known profile photo. A later CMS
+  // profile photo must not inherit this old image; the new original will be used.
+  const profile = site.photo?.src?.replace(/^\/+/, "");
+  const avatar = profile === "assets/media/raffael-baptista.jpeg"
+    ? "assets/media/raffael-baptista-avatar.jpg" : profile;
+  if (avatar) {
+    const escaped = avatar.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const htmlFiles = [
+      "index.html", "404.html",
+      ...Object.values(routes).filter(v=>v !== "posts/").map(v=>v+"index.html"),
+      ...fs.readdirSync(path.join(outputDir,"posts")).filter(v=>v.endsWith(".html")).map(v=>"posts/"+v)
+    ];
+    for (const relative of new Set(htmlFiles)) {
+      const destination = path.join(outputDir, relative);
+      let html = fs.readFileSync(destination,"utf8");
+      html = html.replace(/(<img data-site-photo[^>]*?src=")[^"]*(")/, (_m,a,b)=>a+"/"+escaped+b);
+      html = html.replace(/<link rel="icon"[^>]*>/, '<link rel="icon" href="/'+escaped+'">');
+      html = html.replace(/<img\b[^>]*\bclass="post-image"[^>]*>/g, tag =>
+        tag.includes("loading=") ? tag : tag.replace(/>$/, ' loading="lazy" decoding="async">'));
+      fs.writeFileSync(destination,html);
+    }
+  }
 
   console.log(`Prepared site artifact in ${outputDir}`);
 }

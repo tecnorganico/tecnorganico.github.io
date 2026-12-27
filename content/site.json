@@ -1,15 +1,15 @@
 {
-  "greeting": "oi, eu sou o Raffael. que bom ter você por aqui.",
-  "introduction": "pode me chamar de Raffael, atuo como educador que trabalha com tecnologia e escreve o mundo a partir da Baixada Fluminense. meu trabalho aproxima educação, autonomia digital e território. aqui reúno textos, projetos e colaborações que fiz e faço ao longo da minha trajetória.",
+  "greeting": "oi, eu sou Rafael Ramires Baptista. que bom ter você por aqui.",
+  "introduction": "sou pesquisador, educador e técnico em informática, mestrando em Humanidades Digitais. escrevo o mundo a partir da Baixada Fluminense, investigando as relações entre educação, autonomia, vulnerabilidade digital e território. aqui reúno pesquisas, textos, materiais de ensino e trabalhos que construí em colaboração com outras pessoas.",
   "identity": {
-    "name": "Raffael Baptista",
+    "name": "Rafael Ramires Baptista",
     "subtitle": "autonomia digital se faz em coletivo",
     "signature": "autonomia digital se faz em coletivo"
   },
   "photo": {
     "src": "/assets/media/raffael-baptista.jpeg",
-    "alt": "Raffael Baptista sorrindo, de óculos, diante de um fundo laranja. Fotografia autoral de Raffael Baptista, editada utilizando GPT-5.1.",
-    "credit": "Fotografia de Raffael Baptista."
+    "alt": "Rafael Ramires Baptista sorrindo, de óculos, diante de um fundo laranja. Fotografia autoral de Rafael Ramires Baptista, editada utilizando GPT-5.1.",
+    "credit": "Fotografia de Rafael Ramires Baptista."
   },
   "paths": [
     {
@@ -228,7 +228,7 @@
           "title": "racismo algorítmico e educação",
           "description": "palestra no Afroya sobre racismo algorítmico, com conversa sobre as relações entre tecnologia e educação.",
           "image": "/assets/media/palestra-afroya-2023.jpeg",
-          "image_alt": "Raffael à frente de uma sala durante uma palestra, com participantes sentados e uma projeção ao fundo.",
+          "image_alt": "Rafael Ramires Baptista à frente de uma sala durante uma palestra, com participantes sentados e uma projeção ao fundo.",
           "caption": "encontro no Afroya, 2023.",
           "links": []
         },
@@ -239,7 +239,7 @@
           "description": "encontros para conversar sobre educação, tecnologia e participação social.",
           "links": [],
           "image": "/assets/media/mediacao-2023.jpeg",
-          "image_alt": "Raffael sentado com um microfone, falando durante uma mediação.",
+          "image_alt": "Rafael Ramires Baptista sentado com um microfone, falando durante uma mediação.",
           "caption": "registro de mediação, 2023."
         },
         {
@@ -421,6 +421,19 @@
           "summary": "arquivo de textos no WriteFreely.",
           "url": "https://blog.bantu.social/tecnorganico/",
           "label": "visitar o blogue"
+        },
+        {
+          "title": "Dedos que deslizam [texto em rega]",
+          "summary": "Ensaio autoral de Rafael Ramires Baptista sobre atenção, economia das plataformas e cuidados digitais. Publicado no BXD In Cena em 31/07/2024; endereço histórico atualmente indisponível. Recuperação da íntegra em andamento.",
+          "date": "31 de julho de 2024",
+          "url": "https://www.bxdincena.com.br/post/dedos-que-deslizam-texto-em-rega",
+          "label": "consultar endereço original (histórico)"
+        },
+        {
+          "title": "Taxa de aborrecimento em Cuidados Digitais",
+          "summary": "Ensaio autoral sobre dificuldades na aprendizagem de tecnologias digitais. Registrado no portfólio do autor e no índice histórico do BXD In Cena; data original a confirmar, endereço atualmente indisponível. Recuperação da íntegra em andamento.",
+          "url": "https://www.bxdincena.com.br/post/taxa-de-aborrecimento-em-cuidados-digitais",
+          "label": "consultar endereço original (histórico)"
         }
       ]
     },
@@ -559,8 +572,8 @@
     }
   ],
   "seo": {
-    "title": "Raffael Baptista | educação digital, portfólio e escritos",
-    "description": "Portfólio de Raffael Baptista: escritos, oficinas e projetos em educação digital crítica, inclusão e vulnerabilidade digital, desde a Baixada Fluminense.",
+    "title": "Rafael Ramires Baptista | pesquisa, educação e tecnologia",
+    "description": "Rafael Ramires Baptista: pesquisador, educador e técnico em informática. Pesquisas, materiais de ensino e projetos sobre autonomia, educação e vulnerabilidade digital, desde a Baixada Fluminense.",
     "topics": [
       "educação digital",
       "inclusão digital",
