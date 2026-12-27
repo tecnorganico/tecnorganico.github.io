@@ -105,7 +105,7 @@ function pageShell(title, content, depth = 0, seo = {}) {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    ${metadata({title: `${title} — Raffael Baptista`, ...seo})}
+    ${metadata({title: `${title} — Rafael Ramires Baptista`, ...seo})}
     <link rel="stylesheet" href="${prefix}style.css">
     <link rel="stylesheet" href="${prefix}reader.css">
     <link rel="stylesheet" href="${prefix}portal.css">
@@ -136,7 +136,7 @@ function renderCards(posts, prefix = "", label = "publicações") {
 function renderIndex(posts) {
   return pageShell("Publicações", `<a class="post-back" href="../">voltar ao início</a>
 <h1 id="conteudo" tabindex="-1">Publicações</h1>
-${renderCards(posts)}`, 1, {url:"posts/", description:"Escritos de Raffael Baptista sobre educação, tecnologia e território.", schemaType:"CollectionPage", noindex:posts.length === 0});
+${renderCards(posts)}`, 1, {url:"posts/", description:"Escritos de Rafael Ramires Baptista sobre educação, tecnologia e território.", schemaType:"CollectionPage", noindex:posts.length === 0});
 }
 
 function renderPost(post) {
