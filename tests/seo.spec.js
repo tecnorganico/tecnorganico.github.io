@@ -9,13 +9,15 @@ test.use({ javaScriptEnabled: false });
 
 test('serves readable content and public links without JavaScript', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-conversation]')).toContainText(site.introduction);
+  await expect(page.locator('[data-conversation]')).toContainText(site.curatedVisual.homeIntro);
   await expect(page.locator('[data-conversation]')).toContainText('vulnerabilidade digital');
   await page.locator('[data-choices]').getByRole('link', {name:'sobre e portfólio',exact:true}).click();
   await expect(page).toHaveURL(/\/portfolio\/$/);
   const entries = site.paths.find(s=>s.id==='projetos').timeline;
+  await expect(page.locator(".portfolio-archive")).not.toHaveAttribute("open","");
+  await page.locator(".portfolio-archive > summary").click();
   await expect(page.locator('.timeline article')).toHaveCount(entries.length);
-  for(const entry of entries) await expect(page.getByRole('heading',{name:entry.title,exact:true})).toHaveCount(1);
+  for(const entry of entries) await expect(page.locator('.timeline').getByRole('heading',{name:entry.title,exact:true})).toHaveCount(1);
   const imgs=page.locator('.timeline img');
   for(const img of await imgs.all()) {
     const result=await page.request.get(await img.getAttribute('src'));

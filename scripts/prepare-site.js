@@ -53,6 +53,11 @@ function prepareSite() {
   const site = JSON.parse(fs.readFileSync(path.join(root, "content/site.json"), "utf8"));
   const referencedImages = new Set([
     site.photo?.src,
+    site.curatedVisual?.avatarSmall?.src,
+    site.curatedVisual?.homePhoto?.src,
+    site.curatedVisual?.homePhoto?.large,
+    site.curatedVisual?.aboutPhoto?.src,
+    site.curatedVisual?.aboutPhoto?.large,
     ...site.paths.flatMap((section) => (section.timeline || []).flatMap((entry) => [entry.image, ...(entry.images || []).map((photo) => photo.src)])),
     ...publicPosts().map((post) => post.image),
     ...publicPosts().flatMap((post) => postMedia(post).flatMap(m => [m.src,m.captions,m.transcript].filter(v => v && !/^https:\/\//i.test(v)))),
@@ -78,8 +83,10 @@ function prepareSite() {
   // A small derivative is only used for the known profile photo. A later CMS
   // profile photo must not inherit this old image; the new original will be used.
   const profile = site.photo?.src?.replace(/^\/+/, "");
-  const avatar = profile === "assets/media/raffael-baptista.jpeg"
-    ? "assets/media/raffael-baptista-avatar.jpg" : profile;
+  const thumb=site.curatedVisual?.avatarSmall;
+  const avatar = thumb?.profileSource===site.photo?.src && thumb.src
+    ? thumb.src.replace(/^\/+/, "")
+    : profile === "assets/media/raffael-baptista.jpeg" ? "assets/media/raffael-baptista-avatar.jpg" : profile;
   if (avatar) {
     const escaped = avatar.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     const htmlFiles = [

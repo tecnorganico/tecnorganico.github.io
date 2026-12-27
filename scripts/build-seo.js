@@ -14,7 +14,20 @@ function buildSEO() {
   function timeline(entries) {
     return `<ol class="timeline">${entries.map(x => `<li><article>${x.date ? `<time datetime="${e(x.date)}">${e(x.period || x.date)}</time>` : ''}<h2>${e(x.title)}</h2><p>${e(x.description)}</p>${x.images?.length || x.image ? `<figure><div${x.images?.length ? ' class="timeline-collage"' : ''}>${(x.images?.length ? x.images : [{src:x.image,alt:x.image_alt}]).map(photo).join('')}</div>${x.caption ? `<figcaption>${e(x.caption)}</figcaption>` : ''}</figure>` : ''}${x.links?.length ? `<div class="timeline-links">${x.links.map(link).join('')}</div>` : ''}</article></li>`).join('')}</ol>`;
   }
+  const visual=site.curatedVisual || {};
+  const avatar=visual.avatarSmall?.profileSource===site.photo.src && visual.avatarSmall.src ? visual.avatarSmall.src : site.photo.src;
+  function homePhoto(p){
+    if(!p?.src)return "";
+    return `<figure class="message message-received photo-message"><img class="home-photo" src="${e(p.src)}"${p.large ? ` data-large-src="${e(p.large)}"` : ""} width="360" height="190" loading="lazy" decoding="async" fetchpriority="low" alt="${e(p.alt)}">${p.caption || p.credit ? `<figcaption>${e([p.caption,p.credit].filter(Boolean).join(" · "))}</figcaption>` : ""}</figure>`;
+  }
+  function portfolioBody(s){
+    const trajectory=site.paths.find(x=>x.id==="trajetoria"), r=trajectory?.reading, p=visual.aboutPhoto;
+    const archiveReading=r ? `<section class="reading-panel"><h2>${e(r.title)}</h2><p>${e(r.text)}</p><ul>${(r.points||[]).map(x=>`<li>${e(x)}</li>`).join("")}</ul></section>` : "";
+    const archiveLinks=[...(trajectory?.links||[]),...(s.links||[])].map(x=>`<section><h2>${e(x.title)}</h2>${x.summary ? `<p>${e(x.summary)}</p>` : ""}${link(x)}</section>`).join("");
+    return `<article class="portfolio-paper"><header class="portfolio-intro"><div><p class="portfolio-tag">Baixada Fluminense</p><h1 id="conteudo" tabindex="-1">${e(visual.aboutTitle||s.label)}</h1><p>${e(visual.aboutIntro||site.introduction)}</p></div>${p?.src ? `<figure class="portfolio-portrait"><img class="about-photo" src="${e(p.src)}"${p.large ? ` srcset="${e(p.src)} 208w, ${e(p.large)} 416w" sizes="(max-width: 600px) 130px, 208px"` : ""} width="208" height="260" loading="lazy" decoding="async" fetchpriority="low" alt="${e(p.alt)}">${p.credit ? `<figcaption>${e(p.credit)}</figcaption>` : ""}</figure>` : ""}</header><h2 class="portfolio-subheading">Alguns trabalhos</h2>${(visual.highlights||[]).map(x=>`<section class="portfolio-highlight"><p class="portfolio-tag">${e(x.tag)}</p><h3>${e(x.title)}</h3><p>${e(x.summary)}</p>${x.url ? `<a href="${e(x.url)}">${e(x.label||"Abrir referência")}</a>` : ""}</section>`).join("")}<p class="portfolio-actions"><a class="portfolio-contact" href="../contato/">Fale comigo</a><a href="../curriculo/">Ver currículo completo</a></p><details class="portfolio-archive"><summary>Ver todos os trabalhos e registros (${(s.timeline||[]).length})</summary><p class="portfolio-full-bio">${e(site.introduction)}</p>${archiveReading}${timeline(s.timeline||[])}${archiveLinks}</details></article>`;
+  }
   function sectionBody(s) {
+    if(s.id==="projetos")return portfolioBody(s);
     const trajectory=site.paths.find(x=>x.id==="trajetoria");
     const r=s.id==="projetos"?trajectory.reading:s.reading;
     const hasReading = r && (r.title || r.text || r.points?.length);
@@ -25,7 +38,7 @@ function buildSEO() {
     return `<p>${e(s.response)}</p>${resumeLink}${hasReading ? `<section><h2>${e(r.title)}</h2>${r.text ? `<p>${e(r.text)}</p>` : ''}${r.points?.length ? `<ul>${r.points.map(p=>`<li>${e(p)}</li>`).join('')}</ul>` : ''}</section>` : ''}${s.id==='trajetoria' ? `<section><h2>temas de trabalho e escrita</h2><p>${e(site.seo.topics.join(', '))}.</p></section>` : ''}${s.timeline?.length ? timeline(s.timeline) : ''}${related}${editorial}${(s.id==="projetos"?[...(s.links || []),...(trajectory.links||[])]:s.links||[]).map(x=>`<section><h2>${e(x.title)}</h2>${x.summary ? `<p>${e(x.summary)}</p>` : ''}${x.address ? `<p>${e(x.address)}</p>` : ''}${link(x)}</section>`).join('')}`;
   }
   function page(title, url, body, description, noindex=false) {
-    return `<!doctype html>\n<html lang="pt-BR" data-theme="classic"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${metadata({title,description,url,noindex,schemaType:url==='portfolio/'?'CollectionPage':'WebPage'})}<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../reader.css"><link rel="stylesheet" href="../portal.css"><script src="../portal.js" defer></script><link rel="icon" type="image/jpeg" href="${e(site.photo.src)}"></head><body><main class="post-main seo-page"><a class="skip-link" href="#conteudo">pular para o conteúdo</a><h1 id="conteudo" tabindex="-1">${e(title)}</h1>${body}<footer class="section-footer">${nav}<div data-global-tools></div></footer></main></body></html>\n`;
+    return `<!doctype html>\n<html lang="pt-BR" data-theme="classic"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${metadata({title,description,url,noindex,schemaType:url==='portfolio/'?'CollectionPage':'WebPage'})}<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../reader.css"><link rel="stylesheet" href="../portal.css"><script src="../portal.js" defer></script><link rel="icon" type="image/jpeg" href="${e(site.photo.src)}"></head><body>${url==="portfolio/" ? `<header class="chat-header portfolio-static-header"><div><p class="identity-name">${e(site.identity.name)}</p><p class="identity-subtitle">sobre e portfólio</p></div></header>` : ""}<main class="post-main seo-page${url==="portfolio/"?" portfolio-static":""}"><a class="skip-link" href="#conteudo">pular para o conteúdo</a>${url==="portfolio/"?"":`<h1 id="conteudo" tabindex="-1">${e(title)}</h1>`}${body}<footer class="section-footer">${nav}<div data-global-tools></div></footer></main></body></html>\n`;
   }
   const urls = [''];
   for (const s of sections.filter(s => s.id !== 'escritos')) {
@@ -58,8 +71,9 @@ function buildSEO() {
   let home=fs.readFileSync(path.join(root,'index.html'),'utf8');
   home=home.replace(/(<h1 class="identity-name" data-site-name>)[^<]*(<\/h1>)/,(_,a,b)=>a+e(site.identity.name)+b);
   home=home.replace(/(<img data-site-photo[^>]*alt=")[^"]*(")/,(_,a,b)=>a+e(site.photo.alt)+b);
+  home=home.replace(/(<img data-site-photo[^>]*?src=")[^"]*(")/,(_,a,b)=>a+e(avatar)+b);
   home=home.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/,`<!-- SEO:START -->\n    ${metadata({schemaType:'ProfilePage'})}\n    <!-- SEO:END -->`);
-  home=home.replace(/<div class="conversation-inner" data-conversation>[\s\S]*?<\/div>/,`<div class="conversation-inner" data-conversation><article class="message message-received"><p>${e(site.greeting)}</p><p>${e(site.introduction)}</p></article><article class="message message-received nerd-callout"><p>precisa de uma mãozinha com tecnologia?</p><a class="nerd-cta" href="https://cuidadosdigitais.com.br/">Conheça o Nerd de Aluguel</a></article></div>`);
+  home=home.replace(/<div class="conversation-inner" data-conversation>[\s\S]*?<\/div>/,`<div class="conversation-inner" data-conversation><article class="message message-received"><p>${e(site.greeting)}</p><p>${e(visual.homeIntro||site.introduction)}</p></article><article class="message message-received nerd-callout"><p>precisa de uma mãozinha com tecnologia?</p><a class="nerd-cta" href="https://cuidadosdigitais.com.br/">Conheça o Nerd de Aluguel</a></article>${homePhoto(visual.homePhoto)}</div>`);
   home=home.replace(/<nav class="choice-grid" data-choices[^>]*>[\s\S]*?<\/nav>/,`<nav class="choice-grid" data-choices aria-label="Navegação principal">${primary.map(s=>`<a class="choice-button" href="${routes[s.id]}">${e(s.label)}</a>`).join('')}</nav>`);
   home=home.replace(/<noscript>[\s\S]*?<\/noscript>/,`<noscript><p class="noscript">você pode navegar pelas seções usando os links desta página.</p></noscript>`);
   fs.writeFileSync(path.join(root,'index.html'),home);

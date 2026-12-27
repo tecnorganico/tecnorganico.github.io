@@ -15,7 +15,7 @@ async function clickHome(page) {
 }
 
 async function expectHome(page) {
-  await expect(page.locator("[data-conversation]")).toContainText(site.introduction);
+  await expect(page.locator("[data-conversation]")).toContainText(site.curatedVisual.homeIntro);
   for (const path of paths) {
     await expect(page.getByRole("button", { name: path.label, exact: true })).toBeVisible();
   }
@@ -80,6 +80,7 @@ test.describe("site QA", () => {
   test("opens reading and returns through Voltar à conversa", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: site.paths.find((path) => path.id === "projetos").label }).click();
+    await page.locator(".portfolio-archive > summary").click();
     await expect(page.getByRole("heading", { name: "como posso colaborar" })).toBeVisible();
     await page.getByRole("link", { name: "voltar à conversa" }).click();
     await expectHome(page);
