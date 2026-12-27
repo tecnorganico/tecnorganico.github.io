@@ -47,6 +47,16 @@
       empty.hidden=visible>0;count.textContent=tokens.length?visible+" resultado(s)":"";
     });
   });
+  document.querySelectorAll("[data-copy-citation]").forEach(button=>{
+    const section=button.closest(".article-citation"), reference=section.querySelector("[data-citation]"), status=section.querySelector("[data-citation-status]");
+    const date=new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric",timeZone:"America/Sao_Paulo"});
+    reference.textContent=reference.textContent.replace("[data da consulta]",date);
+    button.hidden=false;
+    button.addEventListener("click",async()=>{
+      try {await navigator.clipboard.writeText(reference.textContent);status.textContent="Referência copiada.";}
+      catch {const range=document.createRange();range.selectNodeContents(reference);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent="Referência selecionada. Use a opção de copiar do navegador.";}
+    });
+  });
   document.querySelectorAll("[data-load-media]").forEach(button=>button.addEventListener("click",()=>{
     const target=button.parentElement.querySelector("[data-media-target]");
     if(target.childElementCount)return;
