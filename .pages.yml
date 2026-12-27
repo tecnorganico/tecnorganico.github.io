@@ -267,6 +267,12 @@ content:
         required: true
         pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         description: Apenas letras minúsculas, números e hífens.
+      - name: authors
+        label: Autores do texto (nomes completos, ordem original)
+        type: string
+        list: true
+        required: false
+        description: Deixe vazio para autoria exclusiva de Rafael Ramires Baptista; informe os coautores quando houver. Para clipping, a autoria da fonte usa outro campo.
       - name: date
         label: Data editorial
         type: date
