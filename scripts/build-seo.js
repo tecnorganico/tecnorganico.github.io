@@ -55,6 +55,8 @@ function buildSEO() {
   urls.push(routes.curriculo);
   if(posts.length) urls.push('posts/',...posts.map(p=>'posts/'+p.slug+'.html'));
   let home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  home=home.replace(/(<h1 class="identity-name" data-site-name>)[^<]*(<\/h1>)/,(_,a,b)=>a+e(site.identity.name)+b);
+  home=home.replace(/(<img data-site-photo[^>]*alt=")[^"]*(")/,(_,a,b)=>a+e(site.photo.alt)+b);
   home=home.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/,`<!-- SEO:START -->\n    ${metadata({schemaType:'ProfilePage'})}\n    <!-- SEO:END -->`);
   home=home.replace(/<div class="conversation-inner" data-conversation>[\s\S]*?<\/div>/,`<div class="conversation-inner" data-conversation><article class="message message-received"><p>${e(site.greeting)}</p></article><article class="message message-received nerd-callout"><p>precisa de uma mãozinha com tecnologia? também trabalho com suporte remoto e cuidados digitais.</p><a class="nerd-cta" href="https://cuidadosdigitais.com.br/">Conheça o Nerd de Aluguel</a></article><article class="message message-received resume-message"><p>também quer conhecer minha trajetória profissional? <a href="curriculo/">acesse meu currículo completo</a>.</p></article><article class="message message-received"><p>${e(site.introduction)}</p></article><article class="message message-received"><h2 class="message-title">temas de trabalho e escrita</h2><p>${e(site.seo.topics.join(", "))}.</p></article></div>`);
   home=home.replace(/<nav class="choice-grid" data-choices[^>]*>[\s\S]*?<\/nav>/,`<nav class="choice-grid" data-choices aria-label="Navegação principal">${primary.map(s=>`<a class="choice-button" href="${routes[s.id]}">${e(s.label)}</a>`).join('')}</nav>`);
