@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const base = 'https://tecnorganico.github.io/';
-const routes = { trajetoria: 'rumos-e-habilidades/', projetos: 'portfolio/', curriculo: 'curriculo/', contato: 'contato/', escritos: 'posts/', pesquisas:'pesquisas/', ensaios:'ensaios/', academicas:'publicacoes-academicas/', ensino:'ensino/', caderno:'caderno-de-pesquisa/' };
+const routes = { trajetoria: 'rumos-e-habilidades/', projetos: 'portfolio/', curriculo: 'curriculo/', contato: 'contato/', escritos: 'posts/', pesquisas:'pesquisas/', ensaios:'ensaios/', academicas:'publicacoes-academicas/', ensino:'ensino/', caderno:'caderno-de-pesquisa/', midia:'na-midia/' };
 const readSite = () => JSON.parse(fs.readFileSync(path.join(__dirname, '../content/site.json'), 'utf8'));
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const absolute = value => new URL(value, base).href;
@@ -17,7 +17,7 @@ function metadata({title, description, url = '', type = 'website', schemaType = 
   const webpage = { '@type':schemaType, '@id':canonical+'#pagina', url:canonical, name:title, description, inLanguage:'pt-BR', isPartOf:{'@id':base+'#site'}, about:{'@id':person['@id']} };
   if (schemaType === 'ProfilePage') webpage.mainEntity = {'@id':person['@id']};
   const graph = [person, {'@type':'WebSite','@id':base+'#site',url:base,name:site.identity.name,inLanguage:'pt-BR',publisher:{'@id':person['@id']}}, webpage];
-  if (article) graph.push({'@type':'BlogPosting','@id':canonical+'#artigo',headline:article.title,description:article.summary,datePublished:article.date,author:{'@id':person['@id']},mainEntityOfPage:{'@id':webpage['@id']},inLanguage:'pt-BR',image:article.image ? absolute(article.image) : image});
+  if (article) graph.push({'@type':'BlogPosting','@id':canonical+'#artigo',headline:article.title,description:article.summary,datePublished:article.date,author:{'@id':person['@id']},mainEntityOfPage:{'@id':webpage['@id']},inLanguage:'pt-BR',image:article.image ? absolute(article.image) : image,...(article.section==='midia'&&article.source_url?{citation:{'@type':'CreativeWork',url:article.source_url,name:article.source_title || article.title,publisher:{'@type':'Organization',name:article.source_outlet}}}:{})});
   return `<meta name="description" content="${escape(description)}">
     <meta name="author" content="${escape(site.identity.name)}">
     <meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">

@@ -1,8 +1,6 @@
 name: Portal preview QA
 on:
   workflow_dispatch:
-  push:
-    branches: [ramindex/portal-editorial-v1]
   pull_request:
     branches: [master]
 permissions:

@@ -59,9 +59,9 @@ function buildSEO() {
   home=home.replace(/<!-- DIRECT:START -->[\s\S]*?<!-- DIRECT:END -->/, `<!-- DIRECT:START -->${nav}<!-- DIRECT:END -->`);
   fs.writeFileSync(path.join(root,'index.html'),home);
   fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${e(absolute(u))}</loc></url>`).join('')}</urlset>\n`);
-  fs.writeFileSync(path.join(root,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${base}sitemap.xml\n`);
+  fs.writeFileSync(path.join(root,'robots.txt'),`User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${base}sitemap.xml\n`);
   const references=site.paths.flatMap(s=>(s.timeline||[]).flatMap(t=>(t.links||[]).filter(l=>/^https:\/\//.test(l.url)).map(l=>`- [${t.title}: ${l.label}](${l.url})`)));
-  fs.writeFileSync(path.join(root,'llms.txt'),`# ${site.identity.name}\n\n> ${site.seo.description}\n\n${site.introduction}\n\n## Páginas\n${sections.map(s=>`- [${s.label}](${absolute(routes[s.id])})`).join('\n')}\n- [currículo](${absolute(routes.curriculo)})\n\n## Temas públicos\n${site.seo.topics.join(', ')}.\n\n## Publicações e fontes externas\n${references.join('\n')}\n`);
+  fs.writeFileSync(path.join(root,'llms.txt'),`# ${site.identity.name}\n\n> ${site.seo.description}\n\n${site.introduction}\n\n## Páginas\n${sections.map(s=>`- [${s.label}](${absolute(routes[s.id])})`).join('\n')}\n- [currículo](${absolute(routes.curriculo)})\n\n## Temas públicos\n${site.seo.topics.join(', ')}.\n\n## Publicações e fontes externas\n${references.join('\n')}\n\n## Textos e registros publicados\n${posts.map(p=>`- [${p.title}](${absolute("posts/"+p.slug+".html")})`).join('\n')}\n`);
   fs.writeFileSync(path.join(root,'404.html'),page('página não encontrada','404.html','<p>este endereço não foi encontrado. volte ao início para continuar.</p>','Página não encontrada no site de Raffael Baptista.',true).replaceAll('href="../','href="/').replaceAll('src="../','src="/'));
   console.log(`Generated SEO metadata, ${urls.length} sitemap URLs and static sections.`);
 }

@@ -19,7 +19,12 @@ function parsePost(filePath) {
       if (typeof data[field] !== "string" || !data[field].trim()) throw new Error(`Campo obrigatório ${field}: ${filePath}`);
     }
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug)) throw new Error(`Slug inválido: ${filePath}`);
-    if (data.section != null && !["pesquisas","ensaios","academicas","ensino","caderno"].includes(data.section)) throw new Error(`Seção editorial inválida: ${filePath}`);
+    if (data.section != null && !["pesquisas","ensaios","academicas","ensino","caderno","midia"].includes(data.section)) throw new Error(`Seção editorial inválida: ${filePath}`);
+    if(data.section==="midia"){
+      for(const field of ["source_outlet","source_title","source_date","source_role","source_url"]) if(typeof data[field]!=="string" || !data[field].trim()) throw new Error(`Clipping sem ${field}: ${filePath}`);
+      if(!validHttps(data.source_url))throw new Error(`Fonte inválida: ${filePath}`);
+      if(!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(data.source_date))throw new Error(`Data da fonte inválida: ${filePath}`);
+    }
     if (data.media != null && !Array.isArray(data.media)) throw new Error(`Mídias inválidas: ${filePath}`);
     if (data.image && !safeAsset(data.image)) throw new Error(`Imagem de capa inválida: ${filePath}`);
     if (data.image && !String(data.image_alt || "").trim()) throw new Error(`Descrição alternativa da capa ausente: ${filePath}`);
@@ -48,7 +53,7 @@ function publicPosts() {
     .filter((file) => file.endsWith(".md") && file !== "README.md")
     .map((file) => parsePost(path.join(sourceDir, file)))
     .filter((post) => post.draft !== true)
-    .sort((left, right) => String(right.date).localeCompare(String(left.date)));
+    .sort((left, right) => String(right.source_date || right.date).localeCompare(String(left.source_date || left.date)));
   if (new Set(posts.map(p => p.slug)).size !== posts.length) throw new Error("Slugs duplicados em publicações.");
   return posts;
 }
@@ -114,14 +119,14 @@ function pageShell(title, content, depth = 0, seo = {}) {
       ${content}
     </main>
 ${seo.article ? `    <script src="${prefix}reader.js" defer></script>\n` : ""}  </body>
-</html>`;
+</html>`.replace(/[ \t]+$/gm, "");
 }
 
 function renderCards(posts, prefix = "", label = "publicações") {
-  const entries = posts.map((post) => `<article class="post-card" data-post data-search="${escapeHtml(`${post.title} ${post.summary} ${(post.categories || []).join(" ")} ${post.body}`.toLowerCase())}">
+  const entries = posts.map((post) => `<article class="post-card" data-post data-search="${escapeHtml(`${post.title} ${post.summary} ${(post.categories || []).join(" ")} ${post.source_outlet || ""} ${post.source_role || ""} ${post.body}`.toLowerCase())}">
   <h2><a href="${escapeHtml(`${prefix}${post.slug}.html`)}">${escapeHtml(post.title)}</a></h2>
   <p>${escapeHtml(post.summary)}</p>
-  <p class="post-meta">${escapeHtml(post.date)}${post.categories?.length ? ` · ${escapeHtml(post.categories.join(", "))}` : ""}</p>
+  <p class="post-meta">${escapeHtml(post.source_date || post.date)}${post.source_outlet ? " · "+escapeHtml(post.source_outlet) : ""}${post.categories?.length ? ` · ${escapeHtml(post.categories.join(", "))}` : ""}</p>
 </article>`).join("\n");
   const empty = `<p data-empty-posts${posts.length?" hidden":""}>${posts.length ? "nenhum texto encontrado para esta busca." : "os textos desta seção estão sendo cultivados."}</p>`;
   return `<section class="editorial-list" aria-label="${escapeHtml(label)}"><label class="post-search"${posts.length ? "" : " hidden"}>buscar neste acervo
@@ -150,9 +155,10 @@ function renderPost(post) {
   return pageShell(post.title, `<a class="post-back reader-secondary" href="index.html">voltar às publicações</a>
 ${toolbar}
 <article class="post-article" data-reader-article data-slug="${escapeHtml(post.slug)}">
-  <p class="post-meta">${escapeHtml(post.date)}${post.categories?.length ? ` · ${escapeHtml(post.categories.join(", "))}` : ""}</p>
+  <p class="post-meta">${escapeHtml(post.source_date || post.date)}${post.source_outlet ? " · "+escapeHtml(post.source_outlet) : ""}${post.categories?.length ? ` · ${escapeHtml(post.categories.join(", "))}` : ""}</p>
   <h1 id="conteudo" tabindex="-1">${escapeHtml(post.title)}</h1>
   <p class="post-summary">${escapeHtml(post.summary)}</p>
+  ${post.section==="midia" ? `<aside class="clipping-source" aria-label="Fonte original"><strong>Registro histórico · ${escapeHtml(post.source_role)}</strong><p>${escapeHtml(post.source_outlet)} · ${escapeHtml(post.source_date)}${post.source_author?" · "+escapeHtml(post.source_author):""}</p><p><a href="${escapeHtml(post.source_url)}">Acessar publicação original: ${escapeHtml(post.source_title)}</a></p><p>O texto abaixo é uma descrição do registro, não a reportagem original.</p></aside>` : ""}
   <div class="reader-progress reader-secondary"><label for="reader-progress">Progresso de leitura</label><progress id="reader-progress" max="100" value="0"></progress><span data-progress-value>0%</span><button type="button" data-resume hidden>Retomar leitura</button></div>
   ${image}
   ${toc}

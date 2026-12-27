@@ -43,3 +43,6 @@ html[data-portal-font]:not([data-portal-font="default"]) button{font-family:inhe
 .copy-button{font-size:.85rem}
 .portal-top{min-width:0}
 @media (max-width:600px){.chat-main{grid-template-rows:auto auto minmax(0,1fr) auto}}
+
+.clipping-source{border-inline-start:3px solid var(--reader-border);padding:.8rem 1rem;margin:1.25rem 0;background:transparent;font-size:.95em}
+.clipping-source p{margin:.35rem 0}

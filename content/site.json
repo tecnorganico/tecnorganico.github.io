@@ -463,6 +463,12 @@
       "editorialSection": "caderno"
     },
     {
+      "id": "midia",
+      "label": "na mídia",
+      "response": "clipping de imprensa: registros históricos de reportagens, entrevistas, podcasts e outras participações públicas. cada registro identifica o veículo, a data original, o tipo de participação e o link da fonte. não são reproduções integrais das matérias.",
+      "editorialSection": "midia"
+    },
+    {
       "id": "escritos",
       "label": "escritos",
       "response": "textos, ideias e conversas que cultivo no meu jardim digital.",

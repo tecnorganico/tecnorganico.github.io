@@ -24,7 +24,7 @@ test('serves readable content and public links without JavaScript', async ({ pag
 });
 
 test('provides canonical URLs, social photo and parseable authorship on every public page', async ({ page }) => {
-  const pages=['','rumos-e-habilidades/','portfolio/','contato/','posts/','pesquisas/','ensaios/','publicacoes-academicas/','ensino/','caderno-de-pesquisa/'];
+  const pages=['','rumos-e-habilidades/','portfolio/','contato/','posts/','pesquisas/','ensaios/','publicacoes-academicas/','ensino/','caderno-de-pesquisa/','na-midia/'];
   const titles=[];
   for(const route of pages) {
     await page.goto('/'+route);
@@ -53,7 +53,9 @@ test('sitemap and llms directory omit drafts and empty writings; error page is n
   expect(llms).toContain('vulnerabilidade digital');
   expect(llms).toContain(base+'portfolio/');
   expect(llms).not.toContain('fixture');
-  expect(await (await request.get('/robots.txt')).text()).toContain('Allow: /');
+  const robots=await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('User-agent: OAI-SearchBot\nAllow: /');
+  expect(robots).toContain('User-agent: GPTBot\nDisallow: /');
   await page.goto('/404.html');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');
 });
@@ -72,7 +74,7 @@ test.describe('static page accessibility', () => {
   test.use({javaScriptEnabled:true});
   test('keeps every section accessible and within the viewport', async ({page}) => {
     const AxeBuilder=require('@axe-core/playwright').default;
-    for(const route of ['rumos-e-habilidades/','portfolio/','contato/','pesquisas/','ensaios/','publicacoes-academicas/','ensino/','caderno-de-pesquisa/']) {
+    for(const route of ['rumos-e-habilidades/','portfolio/','contato/','pesquisas/','ensaios/','publicacoes-academicas/','ensino/','caderno-de-pesquisa/','na-midia/']) {
       await page.goto('/'+route);
       expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
       expect(await page.locator('body').evaluate(b=>b.scrollWidth<=b.clientWidth)).toBe(true);

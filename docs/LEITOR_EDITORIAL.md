@@ -41,3 +41,6 @@ Ajustes globais de tema, fonte, tamanho e movimento ficam no navegador. Artigos 
 
 ## Fluxo editorial
 Mantenha textos inéditos no acervo privado. O repositório GitHub é público, inclusive na branch de teste. O CMS é apenas uma interface do GitHub, não um banco de documentos privados. Revisar cada mídia, consentimento, textos alternativos, referências e licença antes de enviar. Publicação no site somente depois da aprovação. Para revisar um texto já público, preserve atribuição, links e data original.
+
+## Na mídia — clipping
+Use a seção `midia` para registrar notícias e reportagens nas quais o autor participou, foi entrevistado, citado ou mencionado. Preencha veículo, título original, data (sem inventar dia se a fonte só informa mês), URL e tipo de participação; autoria da fonte quando identificada. O campo data editorial marca a inclusão no acervo. Resuma com palavras próprias; não republicar texto, fotos ou áudio de terceiros sem licença ou autorização específica. Preserve o link original e diferencie coautoria de entrevista/menção. Cada registro tem sua própria página e arquivo Markdown; a ordem usa a data original.
