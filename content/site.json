@@ -1,19 +1,5 @@
 {
-  "seo": {
-    "title": "Raffael Baptista | educação digital, portfólio e escritos",
-    "description": "Portfólio de Raffael Baptista: escritos, oficinas e projetos em educação digital crítica, inclusão e vulnerabilidade digital, desde a Baixada Fluminense.",
-    "topics": [
-      "educação digital",
-      "inclusão digital",
-      "educação popular",
-      "autonomia digital",
-      "racismo algorítmico",
-      "geração cidadã de dados",
-      "educação digital crítica",
-      "vulnerabilidade digital"
-    ]
-  },
-  "greeting": "oi, eu sou o Raffael. que bom ter você por aqui. [teste editorial]",
+  "greeting": "oi, eu sou o Raffael. que bom ter você por aqui.",
   "introduction": "pode me chamar de Raffael, atuo como educador que trabalha com tecnologia e escreve o mundo a partir da Baixada Fluminense. meu trabalho aproxima educação, autonomia digital e território. aqui reúno textos, projetos e colaborações que fiz e faço ao longo da minha trajetória.",
   "identity": {
     "name": "Raffael Baptista",
@@ -30,8 +16,6 @@
       "id": "trajetoria",
       "label": "rumos & habilidades",
       "response": "comecei na área técnica, e dei um passeio na educação. desde então, nunca mais desvinculei as 2 coisas. educação e tecnologia são pares no meu coração.",
-      "requiresPublications": false,
-      "timeline": [],
       "reading": {
         "title": "como posso colaborar",
         "text": "esta é uma colinha dos trabalhos que posso fazer, em colaboração com pessoas, coletivos e organizações.",
@@ -65,14 +49,12 @@
       "id": "projetos",
       "label": "sobre e portfólio",
       "response": "trabalhos, projetos e encontros que fazem parte do meu caminho entre educação, tecnologia e território.",
-      "requiresPublications": false,
       "timeline": [
         {
           "date": "2026",
           "period": "2026",
           "title": "Entrelinhas",
           "description": "criação e publicação de um baralho digital de sentimentos e necessidades inspirado na comunicação não violenta.",
-          "images": [],
           "links": [
             {
               "label": "abrir o projeto",
@@ -89,7 +71,6 @@
           "period": "2026",
           "title": "ESPOCC / Observatório de Favelas",
           "description": "atuação como educador de tecnologia, com planejamento e facilitação de atividades sobre cultura digital e IA crítica, produção de materiais e acompanhamento da turma.",
-          "images": [],
           "links": []
         },
         {
@@ -97,7 +78,6 @@
           "period": "2026",
           "title": "Estetipop — site e organização editorial",
           "description": "diagnóstico e estabilização de um site WordPress, organização de páginas e conteúdos, documentação técnica e orientação para manutenção.",
-          "images": [],
           "links": []
         },
         {
@@ -105,7 +85,6 @@
           "period": "2026",
           "title": "design instrucional e objetos de aprendizagem",
           "description": "produção de uma formação continuada em sete módulos, com planos, materiais didáticos, avaliações, guias e apresentações, com apoio de assistentes de IA e revisão humana.",
-          "images": [],
           "links": []
         },
         {
@@ -113,7 +92,6 @@
           "period": "2026",
           "title": "Nerd de Aluguel",
           "description": "mentoria, consultoria e assessoria em autonomia digital, organização de acervos, suporte técnico, sites e cuidados digitais.",
-          "images": [],
           "links": [
             {
               "label": "conhecer os serviços",
@@ -126,7 +104,6 @@
           "period": "2026",
           "title": "Tecnorgânico — escrita e cultura digital",
           "description": "produção de textos e materiais sobre vida digital, pausas, tipografia e relações com a tecnologia.",
-          "images": [],
           "links": [
             {
               "label": "visitar o blogue",
@@ -139,7 +116,6 @@
           "period": "2025",
           "title": "Inteligência (Arte)ficial: por uma defesa dos trabalhadores da arte",
           "description": "capítulo em coautoria com Pietra Canle no livro Inteligência Artificial Generativa: discriminação e impactos sociais, organizado por Tarcízio Silva e publicado pela LiteraRUA.",
-          "images": [],
           "links": [
             {
               "label": "conhecer o livro na Desvelar",
@@ -156,7 +132,6 @@
           "period": "2025",
           "title": "Ação Educativa",
           "description": "atuação em projetos de educação e tecnologia, com produção de conteúdos formativos, organização de informações, relatoria e articulação com educadores e organizações.",
-          "images": [],
           "links": []
         },
         {
@@ -164,7 +139,6 @@
           "period": "2025",
           "title": "Nave em Órbita (NEO2) - Instituto Futuros e Multiletramentos",
           "description": "atuação como mediador no curso de desenvolvimento de games, na Escola Nave.",
-          "images": [],
           "links": []
         },
         {
@@ -172,7 +146,6 @@
           "period": "2025",
           "title": "Frente Digital",
           "description": "produção de relatoria de uma imersão de trabalho, sistematizando conversas e atividades para apoiar a continuidade da articulação.",
-          "images": [],
           "links": []
         },
         {
@@ -180,7 +153,6 @@
           "period": "2023–2025",
           "title": "Escola de Ativismo — cuidados digitais",
           "description": "preparação e facilitação de formações presenciais e on-line, desenvolvimento de metodologias de educação tecnológica popular e produção de materiais sobre privacidade, segurança e bem-estar digital.",
-          "images": [],
           "links": []
         },
         {
@@ -188,7 +160,6 @@
           "period": "2022–2025",
           "title": "Cineclube Imbariê nos Trilhos",
           "description": "atuação como cineclubista e assistente de produção, com apoio à realização de sessões e atividades culturais comunitárias.",
-          "images": [],
           "links": []
         },
         {
@@ -196,7 +167,6 @@
           "period": "2024",
           "title": "InfoCria: oficina O Que O Futuro Quer?",
           "description": "oficina da InfoCria na FAETEC de Imbariê, em parceria com o Cineclube Imbariê Nos Trilhos, com material da Tactical Tech traduzido e cedido pela Casa Hacker para aplicação de oficinas no Rio de Janeiro.",
-          "caption": "oficina O Que O Futuro Quer?, FAETEC de Imbariê, 2024.",
           "images": [
             {
               "src": "/assets/media/oficina-futuro-2024-mediacao.jpg",
@@ -211,6 +181,7 @@
               "alt": "registro coletivo dos participantes da oficina no auditório da FAETEC de Imbariê."
             }
           ],
+          "caption": "oficina O Que O Futuro Quer?, FAETEC de Imbariê, 2024.",
           "links": []
         },
         {
@@ -218,7 +189,6 @@
           "period": "2024",
           "title": "Quando a comunidade faz ciência sobre si",
           "description": "coautoria com Kita Pedroza, Renata Gracie, Thiago Ferreira e Polinho Mota em texto sobre geração cidadã de dados, publicado no Outras Palavras.",
-          "images": [],
           "links": [
             {
               "label": "ler o texto",
@@ -231,7 +201,6 @@
           "period": "2023–2024",
           "title": "WikiFavelas / Fiocruz",
           "description": "pesquisa e produção de conteúdos para o Dicionário de Favelas Marielle Franco, com oficinas, articulação de encontros de tecnologia e design e publicações em coautoria.",
-          "images": [],
           "links": []
         },
         {
@@ -239,7 +208,6 @@
           "period": "2024",
           "title": "oficina Ginga — Museu do Amanhã",
           "description": "participação na realização da oficina Ginga, no Museu do Amanhã.",
-          "images": [],
           "links": []
         },
         {
@@ -247,7 +215,6 @@
           "period": "2024",
           "title": "InfoCria — presença no UOL Ecoa",
           "description": "participação como fonte em reportagem sobre educação e cultura digital, apresentando o trabalho da InfoCria e sua relação com a autonomia tecnológica nos territórios.",
-          "images": [],
           "links": [
             {
               "label": "ler a reportagem",
@@ -263,7 +230,6 @@
           "image": "/assets/media/palestra-afroya-2023.jpeg",
           "image_alt": "Raffael à frente de uma sala durante uma palestra, com participantes sentados e uma projeção ao fundo.",
           "caption": "encontro no Afroya, 2023.",
-          "images": [],
           "links": []
         },
         {
@@ -271,18 +237,16 @@
           "period": "2023",
           "title": "palestras e mediações",
           "description": "encontros para conversar sobre educação, tecnologia e participação social.",
+          "links": [],
           "image": "/assets/media/mediacao-2023.jpeg",
           "image_alt": "Raffael sentado com um microfone, falando durante uma mediação.",
-          "caption": "registro de mediação, 2023.",
-          "images": [],
-          "links": []
+          "caption": "registro de mediação, 2023."
         },
         {
           "date": "2023",
           "period": "2023",
           "title": "I Seminário de Geração Cidadã de Dados",
           "description": "mediação da mesa “Tecnologias e ferramentas de trabalho com dados”, como integrante da InfoCria, no encontro organizado por data_labe e Casa Fluminense.",
-          "images": [],
           "links": [
             {
               "label": "ver a programação",
@@ -299,7 +263,6 @@
           "period": "2023",
           "title": "WikiFavelas: Um novo olhar para o direito ao saneamento",
           "description": "coautoria com Arthur William Santos em publicação no Outras Palavras sobre saneamento e geração cidadã de dados.",
-          "images": [],
           "links": [
             {
               "label": "ler o texto",
@@ -312,7 +275,6 @@
           "period": "2023",
           "title": "Racismo algorítmico e modos de resistência na Educação",
           "description": "artigo autoral publicado na revista Aman-Ti-Kyr, volume 8, número 2, na edição Diversidade e Inclusão.",
-          "images": [],
           "links": [
             {
               "label": "ler o artigo em PDF",
@@ -325,7 +287,6 @@
           "period": "2023",
           "title": "InfoLambe — pesquisa territorial",
           "description": "construção de questionário e trabalho de pesquisa sobre enchentes no Chacrinha, conectando escuta, território e geração cidadã de dados.",
-          "images": [],
           "links": []
         },
         {
@@ -333,7 +294,6 @@
           "period": "2023",
           "title": "Mutirão Digital e Corporal",
           "description": "realização de encontro que aproximou práticas corporais e cuidados digitais em Jardim Imbariê, Duque de Caxias.",
-          "images": [],
           "links": []
         },
         {
@@ -341,7 +301,6 @@
           "period": "2022–2023",
           "title": "Redes da Maré — formação profissional em informática",
           "description": "docência em formação profissional em informática, com planos de aula, atividades, instrumentos de avaliação e debates sobre autonomia digital e os impactos sociais da tecnologia.",
-          "images": [],
           "links": []
         },
         {
@@ -349,7 +308,6 @@
           "period": "2022–2023",
           "title": "Internews — cuidados digitais",
           "description": "facilitação de oficina de cuidados digitais, aproximando privacidade, segurança e educação popular.",
-          "images": [],
           "links": []
         },
         {
@@ -357,7 +315,6 @@
           "period": "2022–2023",
           "title": "Internet e Desigualdades — Ação Educativa / Mozilla",
           "description": "participação em pesquisa, mediação e atividades educativas do curso Internet e Desigualdades.",
-          "images": [],
           "links": []
         },
         {
@@ -365,34 +322,31 @@
           "period": "2022",
           "title": "Hand Talk TV — Racismo digital: o preconceito nos algoritmos",
           "description": "participação em conversa com Joaquim Amado e Nicole Pessoa, com mediação de Lívia Gabos, sobre racismo digital e discriminação nos algoritmos.",
-          "image": "/assets/media/handtalk-racismo-digital-2022.jpeg",
-          "image_alt": "Cartaz da Hand Talk TV com o título Racismo digital: o preconceito nos algoritmos e os participantes Lívia Gabos, Joaquim Amado, Ramires Baptista e Nicole Pessoa.",
-          "caption": "divulgação: Hand Talk TV.",
-          "images": [],
           "links": [
             {
               "label": "assistir à conversa no YouTube",
               "url": "https://www.youtube.com/watch?v=JlCTRhdv7sA"
             }
-          ]
+          ],
+          "image": "/assets/media/handtalk-racismo-digital-2022.jpeg",
+          "image_alt": "Cartaz da Hand Talk TV com o título Racismo digital: o preconceito nos algoritmos e os participantes Lívia Gabos, Joaquim Amado, Ramires Baptista e Nicole Pessoa.",
+          "caption": "divulgação: Hand Talk TV."
         },
         {
           "date": "2022",
           "period": "2022",
           "title": "Link — festival digital de acessibilidade",
           "description": "participação com a fala “O Papel da Diversidade nas Tendências de Futuro e Inovação”, apresentado como coordenador de programas da InfoCria.",
+          "links": [],
           "image": "/assets/media/link-acessibilidade-2022.jpeg",
           "image_alt": "Tela do festival Link com o nome Ramires Baptista e o título da fala O Papel da Diversidade nas Tendências de Futuro e Inovação.",
-          "caption": "registro do festival Link, Ceweb.br / NIC.br.",
-          "images": [],
-          "links": []
+          "caption": "registro do festival Link, Ceweb.br / NIC.br."
         },
         {
           "date": "2022",
           "period": "2022",
           "title": "Criptofunk — Casa Hacker / Observatório de Favelas",
           "description": "facilitação da oficina “Como educar em privacidade, segurança, desinformação e bem-estar digital”.",
-          "images": [],
           "links": []
         },
         {
@@ -400,7 +354,6 @@
           "period": "2020–2022",
           "title": "ITS Rio — operações de ensino on-line",
           "description": "apoio à elaboração de ementas e percursos formativos, gestão de ambientes virtuais de aprendizagem e operação de aulas on-line.",
-          "images": [],
           "links": []
         },
         {
@@ -408,7 +361,6 @@
           "period": "2022",
           "title": "Associação Beneficente AMAR",
           "description": "ensino de informática e acompanhamento pedagógico das turmas, com produção de registros e materiais de apoio.",
-          "images": [],
           "links": []
         },
         {
@@ -416,7 +368,6 @@
           "period": "2021",
           "title": "Instituto Bola Pra Frente",
           "description": "participação na construção do percurso formativo de tecnologia VAR e em atividades de letramento digital, aproximando informática e questões sociais do cotidiano.",
-          "images": [],
           "links": []
         },
         {
@@ -424,7 +375,6 @@
           "period": "2021",
           "title": "Paróquia Santa Clara de Assis — Imbariê",
           "description": "realização de oficinas de alfabetização digital em Imbariê.",
-          "images": [],
           "links": []
         },
         {
@@ -432,7 +382,6 @@
           "period": "2020",
           "title": "Ubuntu_Labe | Coppe/UFRJ",
           "description": "coordenação em programa de inovação com pessoas negras, apoiando a elaboração de ideias, o planejamento e a execução de projetos voltados às cidades inteligentes.",
-          "images": [],
           "links": []
         },
         {
@@ -440,7 +389,6 @@
           "period": "2019",
           "title": "InfoCria: educação tecnológica popular",
           "description": "início da construção coletiva da InfoCria em Imbariê, Duque de Caxias, compartilhando conhecimentos e apoiando a autonomia digital no território.",
-          "images": [],
           "links": [
             {
               "label": "ler a reportagem sobre a iniciativa",
@@ -448,48 +396,31 @@
             }
           ]
         }
-      ],
-      "reading": {
-        "points": []
-      },
-      "links": []
+      ]
     },
     {
       "id": "pesquisas",
       "label": "textos e pesquisas",
       "response": "questões de pesquisa sobre educação digital, autonomia, vulnerabilidade e território. um espaço para compartilhar o que estou investigando e o que permanece em aberto.",
-      "editorialSection": "pesquisas",
-      "requiresPublications": false,
-      "timeline": [],
-      "reading": {
-        "points": []
-      },
-      "links": []
+      "editorialSection": "pesquisas"
     },
     {
       "id": "ensaios",
       "label": "ensaios e divulgação",
       "response": "textos que aproximam a pesquisa do cotidiano e convidam a conversar sobre tecnologia, educação e política.",
       "editorialSection": "ensaios",
-      "requiresPublications": false,
-      "timeline": [],
-      "reading": {
-        "points": []
-      },
       "links": [
         {
           "title": "Até as 23h59: quem nos ajuda quando o prazo tá quase no fim?",
           "summary": "Ensaio já publicado sobre acesso a serviços digitais e prazos na Baixada Fluminense.",
           "url": "https://blog.bantu.social/tecnorganico/ate-as-23h59-quem-nos-ajuda-quando-o-prazo-ta-quase-no-fim",
-          "label": "ler ensaio no blogue original",
-          "primary": false
+          "label": "ler ensaio no blogue original"
         },
         {
           "title": "Ramificando Pensações",
           "summary": "arquivo de textos no WriteFreely.",
           "url": "https://blog.bantu.social/tecnorganico/",
-          "label": "visitar o blogue",
-          "primary": false
+          "label": "visitar o blogue"
         }
       ]
     },
@@ -498,32 +429,24 @@
       "label": "publicações acadêmicas",
       "response": "artigos, capítulos e outros trabalhos acadêmicos já publicados, com referência às fontes originais.",
       "editorialSection": "academicas",
-      "requiresPublications": false,
-      "timeline": [],
-      "reading": {
-        "points": []
-      },
       "links": [
         {
           "title": "Racismo algorítmico e modos de resistência na Educação",
           "summary": "Artigo na Revista Aman-Ti-Kyr (2023).",
           "url": "https://tecnorganico.files.wordpress.com/2024/01/revista_publicada_ago2023_amantikyr_rafael_ramires_baptista.pdf",
-          "label": "ler artigo (PDF)",
-          "primary": false
+          "label": "ler artigo (PDF)"
         },
         {
           "title": "Inteligência Artificial Generativa: discriminação e impactos sociais",
           "summary": "Livro com capítulo em coautoria, publicado pela Ação Educativa.",
           "url": "https://acaoeducativa.org.br/publicacoes/inteligencia-artificial-generativa-discriminacao-e-impactos-sociais/",
-          "label": "consultar publicação",
-          "primary": false
+          "label": "consultar publicação"
         },
         {
           "title": "Currículo Lattes",
           "summary": "Produção acadêmica e trajetória de formação.",
           "url": "https://lattes.cnpq.br/6667819239710021",
-          "label": "ver currículo Lattes",
-          "primary": false
+          "label": "ver currículo Lattes"
         }
       ]
     },
@@ -531,74 +454,46 @@
       "id": "ensino",
       "label": "ensino e materiais",
       "response": "espaço para guias, oficinas, recursos educacionais e materiais de aprendizagem que possam ser compartilhados.",
-      "editorialSection": "ensino",
-      "requiresPublications": false,
-      "timeline": [],
-      "reading": {
-        "points": []
-      },
-      "links": []
+      "editorialSection": "ensino"
     },
     {
       "id": "caderno",
       "label": "caderno de pesquisa",
       "response": "notas públicas de investigação, perguntas e descobertas em processo. os rascunhos privados permanecem fora do site.",
-      "editorialSection": "caderno",
-      "requiresPublications": false,
-      "timeline": [],
-      "reading": {
-        "points": []
-      },
-      "links": []
+      "editorialSection": "caderno"
     },
     {
       "id": "midia",
       "label": "na mídia",
       "response": "clipping de imprensa: registros históricos de reportagens, entrevistas, podcasts e outras participações públicas. cada registro identifica o veículo, a data original, o tipo de participação e o link da fonte. não são reproduções integrais das matérias.",
-      "editorialSection": "midia",
-      "requiresPublications": false,
-      "timeline": [],
-      "reading": {
-        "points": []
-      },
-      "links": []
+      "editorialSection": "midia"
     },
     {
       "id": "escritos",
       "label": "acervo completo",
       "response": "textos, ideias e conversas que cultivo no meu jardim digital.",
-      "requiresPublications": true,
-      "timeline": [],
-      "reading": {
-        "points": []
-      },
       "links": [
         {
           "title": "publicações",
           "summary": "textos publicados neste site.",
           "url": "posts/index.html",
-          "label": "ler os textos",
-          "primary": false
+          "label": "ler os textos"
         }
-      ]
+      ],
+      "requiresPublications": true
     },
     {
       "id": "contato",
       "label": "fale comigo",
       "response": "o WhatsApp é o contato principal. você também pode falar comigo pelo Signal e pelo Telegram, além dos outros canais abaixo.",
-      "requiresPublications": false,
-      "timeline": [],
-      "reading": {
-        "points": []
-      },
       "links": [
         {
           "title": "WhatsApp — contato principal",
-          "summary": "",
           "url": "https://wa.me/5521977229377",
           "label": "conversar comigo (abrir WhatsApp)",
           "address": "5521977229377",
-          "primary": true
+          "primary": true,
+          "summary": ""
         },
         {
           "title": "Signal",
@@ -616,11 +511,11 @@
         },
         {
           "title": "E-mail",
-          "summary": "",
           "url": "mailto:ramires@cuidadosdigitais.com.br",
           "label": "enviar e-mail",
           "address": "ramires@cuidadosdigitais.com.br",
-          "primary": false
+          "primary": false,
+          "summary": ""
         },
         {
           "title": "XMPP",
@@ -632,19 +527,19 @@
         },
         {
           "title": "Matrix",
-          "summary": "",
           "url": "https://matrix.to/#/@imbariense:matrix.org",
           "label": "abrir Matrix",
           "address": "@imbariense:matrix.org",
-          "primary": false
+          "primary": false,
+          "summary": ""
         },
         {
           "title": "Mastodon",
-          "summary": "",
           "url": "https://bantu.social/@tecnorganico",
           "label": "abrir perfil",
           "address": "@tecnorganico@bantu.social",
-          "primary": false
+          "primary": false,
+          "summary": ""
         },
         {
           "title": "WriteFreely",
@@ -663,6 +558,20 @@
       ]
     }
   ],
+  "seo": {
+    "title": "Raffael Baptista | educação digital, portfólio e escritos",
+    "description": "Portfólio de Raffael Baptista: escritos, oficinas e projetos em educação digital crítica, inclusão e vulnerabilidade digital, desde a Baixada Fluminense.",
+    "topics": [
+      "educação digital",
+      "inclusão digital",
+      "educação popular",
+      "autonomia digital",
+      "racismo algorítmico",
+      "geração cidadã de dados",
+      "educação digital crítica",
+      "vulnerabilidade digital"
+    ]
+  },
   "primaryNavigation": [
     "projetos",
     "pesquisas",
