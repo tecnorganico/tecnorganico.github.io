@@ -30,6 +30,14 @@ function createMessage(text, type = "received", title = "") {
   return article;
 }
 
+function createNerdMessage() {
+  const article = createMessage("precisa de uma mãozinha com tecnologia? também trabalho com suporte remoto e cuidados digitais.");
+  article.classList.add("nerd-callout");
+  const link = document.createElement("a");
+  link.className = "nerd-cta"; link.href = "https://cuidadosdigitais.com.br/"; link.textContent = "Conheça o Nerd de Aluguel";
+  article.append(link); return article;
+}
+
 function createResumeMessage() {
   const article = document.createElement("article");
   article.className = "message message-received resume-message";
@@ -191,6 +199,7 @@ function createTimeline(entries) {
 function renderHome() {
   conversation.replaceChildren(
     createMessage(state.content.greeting),
+    createNerdMessage(),
     createResumeMessage(),
     createMessage(state.content.introduction)
   );

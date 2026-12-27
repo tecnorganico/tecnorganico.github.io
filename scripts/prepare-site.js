@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { publicPosts } = require("./build-posts");
+const { renderDocument } = require("./markdown");
 
 const root = path.resolve(__dirname, "..");
 const outputDir = path.resolve(process.argv[2] || path.join(root, "_site"));
@@ -9,6 +10,8 @@ const files = [
   "index.html",
   "style.css",
   "script.js",
+  "reader.css",
+  "reader.js",
   "content/site.json",
   "sitemap.xml",
   "robots.txt",
@@ -39,18 +42,28 @@ function prepareSite() {
     copy(path.join(root, relativePath), path.join(outputDir, relativePath));
   }
 
+  for (const family of ["atkinson-hyperlegible", "opendyslexic"]) {
+    const fontRoot = path.join(root, "node_modules/@fontsource", family);
+    for (const name of fs.readdirSync(path.join(fontRoot, "files")).filter(n => n.endsWith(".woff2"))) {
+      copy(path.join(fontRoot, "files", name), path.join(outputDir, "assets/fonts", name));
+    }
+    copy(path.join(fontRoot, "LICENSE"), path.join(outputDir, "assets/fonts", family + "-LICENSE.txt"));
+  }
   const site = JSON.parse(fs.readFileSync(path.join(root, "content/site.json"), "utf8"));
   const referencedImages = new Set([
     site.photo?.src,
     ...site.paths.flatMap((section) => (section.timeline || []).flatMap((entry) => [entry.image, ...(entry.images || []).map((photo) => photo.src)])),
     ...publicPosts().map((post) => post.image),
   ].filter(Boolean));
+  for (const post of publicPosts()) for (const asset of renderDocument(post.body).assets) referencedImages.add(asset);
   for (const imagePath of referencedImages) {
     const relativePath = imagePath.replace(/^\/+/, "");
     if (!relativePath.startsWith("assets/media/")) {
       throw new Error(`Imagem fora de assets/media: ${imagePath}`);
     }
-    copy(path.join(root, relativePath), path.join(outputDir, relativePath));
+    const real = fs.realpathSync(path.join(root, relativePath));
+    if (!real.startsWith(fs.realpathSync(path.join(root, "assets/media")) + path.sep)) throw new Error(`Mídia fora da pasta autorizada: ${imagePath}`);
+    copy(real, path.join(outputDir, relativePath));
   }
 
   for (const section of ["rumos-e-habilidades", "portfolio", "curriculo", "contato"]) {
