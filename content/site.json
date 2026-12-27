@@ -400,7 +400,7 @@
     },
     {
       "id": "pesquisas",
-      "label": "pesquisas",
+      "label": "textos e pesquisas",
       "response": "questões de pesquisa sobre educação digital, autonomia, vulnerabilidade e território. um espaço para compartilhar o que estou investigando e o que permanece em aberto.",
       "editorialSection": "pesquisas"
     },
@@ -470,7 +470,7 @@
     },
     {
       "id": "escritos",
-      "label": "escritos",
+      "label": "acervo completo",
       "response": "textos, ideias e conversas que cultivo no meu jardim digital.",
       "links": [
         {
@@ -570,6 +570,21 @@
       "geração cidadã de dados",
       "educação digital crítica",
       "vulnerabilidade digital"
+    ]
+  },
+  "primaryNavigation": [
+    "projetos",
+    "pesquisas",
+    "ensino",
+    "midia",
+    "contato"
+  ],
+  "navigationGroups": {
+    "pesquisas": [
+      "ensaios",
+      "academicas",
+      "caderno",
+      "escritos"
     ]
   }
 }

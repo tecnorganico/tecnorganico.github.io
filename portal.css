@@ -46,3 +46,28 @@ html[data-portal-font]:not([data-portal-font="default"]) button{font-family:inhe
 
 .clipping-source{border-inline-start:3px solid var(--reader-border);padding:.8rem 1rem;margin:1.25rem 0;background:transparent;font-size:.95em}
 .clipping-source p{margin:.35rem 0}
+
+/* One navigation, following the conversation. Secondary paths live in context. */
+.site-shell{display:block}
+.chat-main{grid-template-rows:auto minmax(0,1fr) auto}
+.navigation-bar{padding: .7rem clamp(.8rem, 5vw, 3rem) .65rem}
+.navigation-hint{margin:0 auto .4rem}
+.choice-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem}
+.choice-button{min-height:44px;padding:.5rem .65rem;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.choice-button[aria-current="page"]{border:2px solid var(--chat-cabecalho);font-weight:700}
+.bottom-tools{width:min(760px,100%);margin:.3rem auto 0;display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.bottom-tools [data-global-tools]{min-width:0;flex:1}
+.bottom-tools .reset-button{margin:.15rem 0 0;min-height:44px}
+.bottom-tools .reset-button[hidden]{display:none}
+.bottom-tools .global-settings summary{padding:.45rem 0}
+.context-link{font:inherit;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:.18em;background:none;border:0;padding:.3rem 0;cursor:pointer;min-height:44px}
+.section-footer{border-top:1px solid var(--chat-borda);margin-top:2rem;padding-top:1rem}
+.section-footer .portal-direct{margin:0 0 .5rem;gap:.4rem .9rem}
+.section-footer .portal-direct a{min-height:44px;display:inline-flex;align-items:center}
+.section-links a{display:inline-block;min-height:44px}
+@media(max-width:760px){.choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.conversation{padding:1rem}.choice-button{font-size:.92rem}.navigation-bar{padding:.65rem .75rem}}
+@media(max-width:300px){.choice-grid{grid-template-columns:1fr}}
+@media print{.section-footer{display:none!important}}
+.navigation-bar{position:sticky;bottom:0;z-index:4;max-height:44vh;overflow:auto}
+@media(max-height:420px){.navigation-bar{position:static;max-height:none}}

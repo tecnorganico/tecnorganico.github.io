@@ -2,7 +2,12 @@ const {test,expect} = require("@playwright/test");
 const {postMedia,renderCards} = require("../scripts/build-posts");
 test("editorial sections have direct navigation and the original essay link",async({page})=>{
   await page.goto("/");
-  for(const name of ["pesquisas","ensaios e divulgação","publicações acadêmicas","ensino e materiais","caderno de pesquisa"]) await expect(page.getByRole("button",{name,exact:true})).toBeVisible();
+  await expect(page.locator("[data-choices] button")).toHaveCount(5);
+  for(const name of ["sobre e portfólio","textos e pesquisas","ensino e materiais","na mídia","fale comigo"]) await expect(page.getByRole("button",{name,exact:true})).toBeVisible();
+  await expect(page.locator(".side-nav, .direct-menu, .mobile-theme-toggle")).toHaveCount(0);
+  await expect(page.locator(".navigation-bar [data-global-tools]")).toHaveCount(1);
+  await page.getByRole("button",{name:"textos e pesquisas"}).click();
+  for(const name of ["ensaios e divulgação","publicações acadêmicas","caderno de pesquisa","acervo completo"])await expect(page.locator("[data-conversation]").getByRole("button",{name,exact:true})).toBeVisible();
   await page.goto("/ensaios/");
   await expect(page.getByRole("heading",{level:1})).toContainText("ensaios");
   await expect(page.getByRole("link",{name:"ler ensaio no blogue original"})).toHaveAttribute("href",/ate-as-23h59/);

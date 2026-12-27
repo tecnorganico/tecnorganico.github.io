@@ -44,3 +44,7 @@ Mantenha textos inéditos no acervo privado. O repositório GitHub é público, 
 
 ## Na mídia — clipping
 Use a seção `midia` para registrar notícias e reportagens nas quais o autor participou, foi entrevistado, citado ou mencionado. Preencha veículo, título original, data (sem inventar dia se a fonte só informa mês), URL e tipo de participação; autoria da fonte quando identificada. O campo data editorial marca a inclusão no acervo. Resuma com palavras próprias; não republicar texto, fotos ou áudio de terceiros sem licença ou autorização específica. Preserve o link original e diferencie coautoria de entrevista/menção. Cada registro tem sua própria página e arquivo Markdown; a ordem usa a data original.
+
+## Navegação simplificada — 27/12/2026
+
+A página de entrada tem cinco caminhos, concentrados no rodapé: sobre e portfólio (inclui competências), textos e pesquisas (inclui ensaios, publicações acadêmicas, caderno de pesquisa e acervo completo), ensino e materiais, na mídia e fale comigo. As URLs existentes continuam disponíveis, sem alteração no sitemap. O acesso global fica em um único controle inferior; o leitor mantém os ajustes recolhíveis na parte inferior. A navegação sem JavaScript usa os mesmos cinco caminhos.

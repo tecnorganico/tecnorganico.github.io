@@ -115,8 +115,8 @@ function pageShell(title, content, depth = 0, seo = {}) {
   <body${seo.article ? ' class="reader-page"' : ""}>
     <main class="post-main">
       <a class="skip-link" href="#conteudo">pular para o conteúdo</a>
-      ${seo.article ? "" : '<div data-global-tools></div>'}
       ${content}
+      ${seo.article ? "" : '<footer class="section-footer"><div data-global-tools></div></footer>'}
     </main>
 ${seo.article ? `    <script src="${prefix}reader.js" defer></script>\n` : ""}  </body>
 </html>`.replace(/[ \t]+$/gm, "");
@@ -153,7 +153,6 @@ function renderPost(post) {
     <label class="reader-remember"><input type="checkbox" data-remember-closed> Iniciar com menu recolhido nas próximas leituras</label>
   </div></details>`;
   return pageShell(post.title, `<a class="post-back reader-secondary" href="index.html">voltar às publicações</a>
-${toolbar}
 <article class="post-article" data-reader-article data-slug="${escapeHtml(post.slug)}">
   <p class="post-meta">${escapeHtml(post.source_date || post.date)}${post.source_outlet ? " · "+escapeHtml(post.source_outlet) : ""}${post.categories?.length ? ` · ${escapeHtml(post.categories.join(", "))}` : ""}</p>
   <h1 id="conteudo" tabindex="-1">${escapeHtml(post.title)}</h1>
@@ -166,7 +165,8 @@ ${toolbar}
   ${renderMedia(post)}
 </article>
 <details class="reader-notes reader-secondary"><summary>Minhas anotações e marcadores (neste dispositivo)</summary><p>As notas ficam no seu navegador. Não são enviadas ao site.</p><label>Nota de leitura <textarea data-reader-note rows="5" maxlength="10000"></textarea></label><p><button type="button" data-save-note>Salvar nota</button> <button type="button" data-add-bookmark>Marcar posição atual</button> <button type="button" data-export-notes>Exportar notas e marcadores (.md)</button></p><p data-note-status role="status"></p><ul data-bookmarks></ul></details>
-<p class="reader-secondary reader-download"><a href="downloads/${escapeHtml(post.slug)}.md" download>Baixar texto em Markdown</a> · <a class="post-back" href="../">voltar ao início</a></p>`, 1, {url:`posts/${post.slug}.html`,description:post.summary,type:"article",article:post});
+<p class="reader-secondary reader-download"><a href="downloads/${escapeHtml(post.slug)}.md" download>Baixar texto em Markdown</a> · <a class="post-back" href="../">voltar ao início</a></p>
+${toolbar}`, 1, {url:`posts/${post.slug}.html`,description:post.summary,type:"article",article:post});
 }
 
 function build() {

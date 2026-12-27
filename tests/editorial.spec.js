@@ -5,17 +5,18 @@ const entries = require("../content/site.json").paths.find((section) => section.
 test("hides writings without public posts and safely handles their old URL", async ({ page }) => {
   await page.route("**/posts/manifest.json", (route) => route.fulfill({ json: [] }));
   await page.goto("/#escritos");
-  await expect(page.getByRole("button", { name: "rumos & habilidades", exact: true })).toBeVisible();
-  await expect(page.locator('[data-nav="escritos"]')).toBeHidden();
-  await expect(page.getByRole("button", { name: "escritos", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "sobre e portfólio", exact: true })).toBeVisible();
+  await page.getByRole("button",{name:"textos e pesquisas"}).click();
+  await expect(page.getByRole("button", { name: "acervo completo", exact: true })).toHaveCount(0);
 });
 
 test("restores writings automatically after the first published post", async ({ page }) => {
   await page.route("**/posts/manifest.json", (route) => route.fulfill({ json: [{ slug: "exemplo", title: "exemplo" }] }));
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "escritos", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "escritos", exact: true }).click();
-  await expect(page.locator('[data-nav="escritos"]')).toHaveAttribute("aria-current", "page");
+  await page.getByRole("button",{name:"textos e pesquisas"}).click();
+  await expect(page.getByRole("button", { name: "acervo completo", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "acervo completo", exact: true }).click();
+  await expect(page.locator('[data-nav="pesquisas"]')).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("link", { name: "ler os textos" })).toHaveAttribute("href", "posts/index.html");
 });
 

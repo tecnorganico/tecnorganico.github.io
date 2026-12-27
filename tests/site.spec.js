@@ -3,7 +3,7 @@ const AxeBuilder = require("@axe-core/playwright").default;
 
 const site = require("../content/site.json");
 const publications = require("../scripts/build-posts").publicPosts();
-const paths = site.paths.filter((item) => !item.requiresPublications || publications.length > 0);
+const paths = site.paths.filter((item) => site.primaryNavigation.includes(item.id));
 
 async function clickHome(page) {
   const homeLink = page.locator('[data-nav="home"]');
@@ -36,7 +36,7 @@ test("restores navigation and reading return behavior", async ({ page }) => {
   await clickHome(page);
   await expectHome(page);
 
-  await page.getByRole("button", { name: site.paths.find((path) => path.id === "trajetoria").label }).click();
+  await page.getByRole("button", { name: site.paths.find((path) => path.id === "projetos").label }).click();
   await page.getByRole("link", { name: "voltar à conversa" }).click();
   await expectHome(page);
 });
@@ -52,7 +52,7 @@ test("renders the approved public contact wording", async ({ page }) => {
 test("renders the approved header subtitle and keeps photo credit out of visible content", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("[data-site-subtitle]")).toHaveText(site.identity.subtitle);
-  await expect(page.locator("[data-site-signature]")).toHaveText(site.identity.signature);
+  await expect(page.locator("[data-site-signature]")).toHaveCount(0);
   await expect(page.locator("[data-photo-credit]")).toHaveCount(0);
   await expect(page.locator("[data-site-photo]")).toHaveAttribute(
     "alt",
@@ -61,7 +61,7 @@ test("renders the approved header subtitle and keeps photo credit out of visible
 });
 
 test.describe("site QA", () => {
-  test("opens with greeting and four initial paths", async ({ page }) => {
+  test("opens with greeting and five initial paths", async ({ page }) => {
     await page.goto("/");
     await expectHome(page);
   });
@@ -79,11 +79,11 @@ test.describe("site QA", () => {
 
   test("opens reading and returns through Voltar à conversa", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: site.paths.find((path) => path.id === "trajetoria").label }).click();
+    await page.getByRole("button", { name: site.paths.find((path) => path.id === "projetos").label }).click();
     await expect(page.getByRole("heading", { name: "como posso colaborar" })).toBeVisible();
     await page.getByRole("link", { name: "voltar à conversa" }).click();
     await expectHome(page);
-    await expect(page.getByRole("button", { name: site.paths.find((path) => path.id === "trajetoria").label })).toBeFocused();
+    await expect(page.getByRole("button", { name: site.paths.find((path) => path.id === "projetos").label })).toBeFocused();
   });
 
   test("supports repeated subject changes and repeated returns", async ({ page }) => {
@@ -111,15 +111,17 @@ test.describe("site QA", () => {
 
   test("supports keyboard activation and preserves the theme during return", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "mudar tema" }).click();
-    await page.getByRole("button", { name: site.paths.find((path) => path.id === "trajetoria").label }).focus();
+    await page.locator(".global-settings summary").click();
+    await page.getByLabel("Tema do site").selectOption("night");
+    await page.locator(".global-settings summary").click();
+    await page.getByRole("button", { name: site.paths.find((path) => path.id === "projetos").label }).focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator('[data-nav="trajetoria"]')).toHaveAttribute("aria-current", "page");
+    await expect(page.locator('[data-nav="projetos"]')).toHaveAttribute("aria-current", "page");
     await page.getByRole("link", { name: "voltar à conversa" }).focus();
     await page.keyboard.press("Enter");
     await expectHome(page);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "night");
-    await expect(page.getByRole("button", { name: site.paths.find((path) => path.id === "trajetoria").label })).toBeFocused();
+    await expect(page.getByRole("button", { name: site.paths.find((path) => path.id === "projetos").label })).toBeFocused();
   });
 
   test("has no horizontal scrolling and no unhandled JavaScript errors", async ({ page }) => {

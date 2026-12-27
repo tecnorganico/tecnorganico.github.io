@@ -8,6 +8,8 @@ function availablePaths() {
   return state.content.paths.filter((path) => !path.requiresPublications || state.publications.length > 0);
 }
 
+function primaryPaths() {return availablePaths().filter(p=>state.content.primaryNavigation.includes(p.id));}
+
 const conversation = document.querySelector("[data-conversation]");
 const choices = document.querySelector("[data-choices]");
 const resetButtons = document.querySelectorAll("[data-reset]");
@@ -204,15 +206,7 @@ function renderHome() {
     createMessage(state.content.introduction)
   );
   if (state.content.seo?.topics?.length) conversation.append(createMessage(state.content.seo.topics.join(", ") + ".", "received", "temas de trabalho e escrita"));
-  choices.replaceChildren();
-  availablePaths().forEach((path) => {
-    const button = document.createElement("button");
-    button.className = "choice-button";
-    button.type = "button";
-    button.textContent = path.label;
-    button.addEventListener("click", () => navigate(path.id));
-    choices.append(button);
-  });
+  renderChoices();
   document.querySelector(".navigation-hint").textContent = "escolha um caminho para continuar.";
   updateCurrentNavigation("home");
 }
@@ -222,9 +216,29 @@ function renderPath(path) {
     createMessage(path.label, "sent"),
     createMessage(path.response),
   );
-  if (path.id === "projetos") conversation.append(createResumeMessage());
+  if (path.id === "projetos") {
+    conversation.append(createResumeMessage());
+    const trajectory=state.content.paths.find(p=>p.id==="trajetoria");
+    if(trajectory.reading)conversation.append(createReadingPanel(trajectory.reading));
+    for(const item of trajectory.links || [])conversation.append(createLinkMessage(item));
+  }
   if (path.reading) conversation.append(createReadingPanel(path.reading));
   if (path.timeline?.length) conversation.append(createTimeline(path.timeline));
+  const group=state.content.navigationGroups[path.id] || [];
+  if(group.length){
+    const menu=createMessage(path.id==="projetos"?"mais sobre meu trabalho":"explore por tipo de conteúdo");
+    const list=document.createElement("ul");
+    for(const id of group){
+      const item=availablePaths().find(p=>p.id===id);
+      if(!item)continue;
+      const li=document.createElement("li"), button=document.createElement("button");
+      button.type="button";button.className="context-link";button.textContent=item.label;
+      button.addEventListener("click",()=>navigate(id));
+      li.append(button);list.append(li);
+    }
+    if(list.childElementCount)menu.append(list);
+    conversation.append(menu);
+  }
   if (path.editorialSection) {
     const matching = state.publications.filter(p => (p.section || "ensaios") === path.editorialSection);
     const info = createMessage(matching.length ? "escolha um texto para abrir no leitor." : "ainda não há textos desta seção publicados aqui.", "received");
@@ -238,25 +252,31 @@ function renderPath(path) {
     conversation.append(info);
   }
   if (path.links) path.links.forEach((item) => conversation.append(createLinkMessage(item)));
-  choices.replaceChildren();
-  const otherPaths = availablePaths().filter((item) => item.id !== path.id);
-  otherPaths.forEach((item) => {
-    const button = document.createElement("button");
-    button.className = "choice-button";
-    button.type = "button";
-    button.textContent = item.label;
-    button.addEventListener("click", () => navigate(item.id));
-    choices.append(button);
-  });
+  renderChoices();
   document.querySelector(".navigation-hint").textContent = "você pode mudar de assunto a qualquer momento.";
   updateCurrentNavigation(path.id);
-  conversation.lastElementChild?.scrollIntoView({ block: "nearest" });
+
+}
+
+function renderChoices(){
+  choices.replaceChildren();
+  for(const path of primaryPaths()){
+    const button=document.createElement("button");
+    button.className="choice-button";button.type="button";
+    button.dataset.nav=path.id;button.textContent=path.label;
+    button.addEventListener("click",()=>navigate(path.id,{focus:true}));
+    choices.append(button);
+  }
 }
 
 function updateCurrentNavigation(id) {
   state.currentRoute = id;
+  const parent=id==="trajetoria" ? "projetos" : Object.keys(state.content.navigationGroups).find(key=>state.content.navigationGroups[key].includes(id));
+  const current=parent || id;
+  const home=document.querySelector('[data-nav="home"]');
+  if(home)home.hidden=id==="home";
   document.querySelectorAll("[data-nav]").forEach((link) => {
-    if (link.dataset.nav === id) link.setAttribute("aria-current", "page");
+    if (link.dataset.nav === current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
 }
@@ -275,7 +295,7 @@ function navigate(id, { focus = false, updateUrl = true } = {}) {
     window.history.pushState({ route: id }, "", url);
   }
   document.querySelector("#conversa").scrollIntoView({ block: "start" });
-  if (focus) document.querySelector("[data-choices] button")?.focus();
+  if (focus) (document.querySelector('[data-choices] [aria-current="page"]') || document.querySelector("[data-choices] button"))?.focus({preventScroll:true});
 }
 
 function resetConversation(event) {
@@ -315,17 +335,6 @@ async function start() {
     document.querySelectorAll("[data-site-photo]").forEach((element) => {
       element.src = state.content.photo.src;
       element.alt = state.content.photo.alt;
-    });
-    document.querySelectorAll("[data-nav]").forEach((link) => {
-      if (link.dataset.nav !== "home") {
-        const path = availablePaths().find((item) => item.id === link.dataset.nav);
-        link.hidden = !path;
-        if (path) link.textContent = path.label;
-      }
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        navigate(link.dataset.nav, { focus: true });
-      });
     });
     renderHome();
     const initialRoute = routeFromLocation();
