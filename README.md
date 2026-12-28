@@ -93,3 +93,8 @@ A grafia editorial usa minúsculas nos textos corridos e controles, preservando 
 ## busca e prévias de links
 
 O build também gera versões HTML das seções, metadados de busca/compartilhamento, dados de autoria, sitemap e índice textual. Configuração editorial em `content/site.json`, editável pelo CMS. Detalhes, fontes e limites em [SEO.md](SEO.md). Edite as fontes; as páginas de `portfolio/`, `rumos-e-habilidades/` e `contato/` são geradas automaticamente.
+
+
+## Sistema visual e compartilhamento
+
+Consulte [dicionário visual e regras de contraste, fotografia e metadados](docs/DESIGN_SYSTEM.md).

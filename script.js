@@ -206,10 +206,10 @@ function curatedPicture(photo, className, sizes, deferLarge=false) {
   image.loading = "lazy";
   image.decoding = "async";
   image.fetchPriority = "low";
-  if (className === "home-photo") { image.width=360; image.height=190; }
+  if (className === "home-photo" || className === "editorial-photo") { image.width=360; image.height=className==="home-photo"?190:180; }
   else { image.width=208; image.height=260; }
   if (photo.large && !directMode) {
-    const widths=className === "home-photo" ? [360,720] : [208,416];
+    const widths=className === "home-photo" || className === "editorial-photo" ? [360,720] : [208,416];
     image.srcset=photo.src+" "+widths[0]+"w, "+photo.large+" "+widths[1]+"w";
     image.sizes=sizes;
   }
@@ -268,6 +268,7 @@ function createPortfolio(path) {
   return article;
 }
 function renderHome() {
+  conversation.dataset.editorialRoute="home";
   const welcome = createMessage(state.content.greeting);
   const introduction = document.createElement("p");
   introduction.textContent = state.content.curatedVisual?.homeIntro || state.content.introduction;
@@ -280,6 +281,7 @@ function renderHome() {
 }
 
 function renderPath(path) {
+  conversation.dataset.editorialRoute=path.id;
   if(path.id==="projetos") {
     conversation.replaceChildren(createPortfolio(path));
     renderChoices();
@@ -288,9 +290,12 @@ function renderPath(path) {
     return;
   }
   conversation.replaceChildren(
-    createMessage(path.label, "sent"),
+    createMessage("", "sent", path.label),
     createMessage(path.response),
   );
+  if(path.id==="ensaios" && state.content.curatedVisual?.essayPhoto?.src){
+    const p=state.content.curatedVisual.essayPhoto,figure=document.createElement("figure");figure.className="section-photo";figure.append(curatedPicture(p,"editorial-photo","(max-width: 600px) 360px, 700px"));if(p.credit){const caption=document.createElement("figcaption");caption.textContent=p.credit;figure.append(caption);}conversation.append(figure);
+  }
   if (path.reading && (path.reading.title || path.reading.text || path.reading.points?.length)) conversation.append(createReadingPanel(path.reading));
   if (path.timeline?.length) conversation.append(createTimeline(path.timeline));
   const group=state.content.navigationGroups[path.id] || [];

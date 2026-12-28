@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const site = require('../content/site.json');
-const { base } = require('../scripts/seo');
+const { base,chooseSocialImage } = require('../scripts/seo');
 
 test.use({ javaScriptEnabled: false });
 
@@ -32,8 +32,13 @@ test('provides canonical URLs, social photo and parseable authorship on every pu
     await page.goto('/'+route);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',base+route);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content',base+route);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',new URL(site.photo.src,base).href);
-    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content',new URL(site.photo.src,base).href);
+    const share=chooseSocialImage(site,route);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',share.url);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content',share.url);
+    await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute('content',share.type);
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content',String(share.width));
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content',String(share.height));
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
     expect((await page.locator('meta[name="description"]').getAttribute('content')).length).toBeGreaterThan(30);
     const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
     expect(graph.find(n=>n['@type']==='Person').name).toBe(site.identity.name);
@@ -110,4 +115,28 @@ test('exposes downloadable copies and machine-readable descriptions without Java
   const llms=await (await request.get('/llms.txt')).text();
   expect(llms).toContain(post.summary);
   expect(llms).toContain(base+'posts/downloads/'+post.slug+'.md');
+});
+
+test('share previews are complete in raw HTML for every public article and route',async({request})=>{
+  const posts=require('../scripts/build-posts').publicPosts();
+  const routes=['','rumos-e-habilidades/','portfolio/','contato/','posts/','pesquisas/','ensaios/','publicacoes-academicas/','ensino/','caderno-de-pesquisa/','na-midia/',...posts.map(p=>'posts/'+p.slug+'.html')];
+  for(const route of routes){
+    const response=await request.get('/'+route,{headers:{'User-Agent':'WhatsApp/2.24.5.74 A'}});
+    expect(response.ok()).toBe(true);
+    const html=await response.text(),head=html.slice(0,html.indexOf('</head>'));
+    for(const prop of ['og:title','og:description','og:url','og:image','og:image:type','og:image:width','og:image:height','og:image:alt']){
+      const tags=[...head.matchAll(new RegExp('<meta property="'+prop+'" content="([^"]+)"','g'))];
+      expect(tags,route+' '+prop).toHaveLength(1);
+    }
+    const article=posts.find(p=>route==='posts/'+p.slug+'.html'),share=chooseSocialImage(site,route,article);
+    const image=await request.get(new URL(share.url).pathname);
+    expect(image.ok()).toBe(true);
+    expect(image.headers()['content-type']).toContain(share.type);
+    expect((await image.body()).length).toBeLessThanOrEqual(300000);
+    expect(share.width).toBeGreaterThanOrEqual(300);
+    expect(share.height).toBeGreaterThanOrEqual(200);
+  }
+  const robots=await(await request.get('/robots.txt')).text();
+  expect(robots).toMatch(/User-agent: WhatsApp\s+Allow: \//);
+  expect(robots).toMatch(/User-agent: facebookexternalhit\s+Allow: \//);
 });

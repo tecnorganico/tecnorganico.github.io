@@ -583,7 +583,25 @@
       "geração cidadã de dados",
       "educação digital crítica",
       "vulnerabilidade digital"
-    ]
+    ],
+    "shareImages": {
+      "home": {
+        "src": "/assets/media/social-home-v01.jpg",
+        "alt": "Cartão de Rafael Ramires Baptista, com fotografia no jardim e a indicação Pesquisa, Educação e Tecnologia."
+      },
+      "portfolio": {
+        "src": "/assets/media/social-portfolio-v01.jpg",
+        "alt": "Cartão Sobre e portfólio, com Rafael sentado diante de uma parede amarela."
+      },
+      "ensaios": {
+        "src": "/assets/media/social-ensaios-v01.jpg",
+        "alt": "Cartão Ensaios e divulgação, com Rafael de perfil diante de montanhas e do céu."
+      },
+      "default": {
+        "src": "/assets/media/social-default-v01.jpg",
+        "alt": "Cartão Jardim Digital de Rafael Ramires Baptista, com retrato ao ar livre e um notebook."
+      }
+    }
   },
   "primaryNavigation": [
     "projetos",
@@ -643,6 +661,12 @@
         "url": "https://estetipop.com.br/",
         "label": "Visitar o site Estetipop"
       }
-    ]
+    ],
+    "essayPhoto": {
+      "src": "/assets/media/raffael-ensaios-360.webp",
+      "large": "/assets/media/raffael-ensaios-720.webp",
+      "alt": "Rafael de perfil, olhando para o céu, com montanhas ao fundo.",
+      "credit": ""
+    }
   }
 }

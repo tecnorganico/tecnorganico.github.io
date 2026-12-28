@@ -115,10 +115,11 @@ function pageShell(title, content, depth = 0, seo = {}) {
     <link rel="icon" type="image/jpeg" href="${prefix}assets/media/raffael-baptista.jpeg">
   </head>
   <body${seo.article ? ' class="reader-page"' : ""}>
+    ${seo.article ? "" : `<header class="chat-header portfolio-static-header"><div><p class="identity-name">${escapeHtml(readSite().identity.name)}</p><p class="identity-subtitle">jardim digital</p></div></header>`}
     <main class="post-main">
       <a class="skip-link" href="#conteudo">pular para o conteúdo</a>
-      ${content}
-      ${seo.article ? "" : '<footer class="section-footer"><div data-global-tools></div></footer>'}
+      ${seo.article ? content : `<div class="editorial-paper">${content}</div>`}
+      ${seo.article ? "" : '<footer class="section-footer"><nav class="portal-direct" aria-label="navegação do site"><a href="../portfolio/">sobre e portfólio</a><a href="../pesquisas/">textos e pesquisas</a><a href="../ensino/">ensino e materiais</a><a href="../na-midia/">na mídia</a><a href="../contato/">fale comigo</a></nav><div data-global-tools></div></footer>'}
     </main>
 ${seo.article ? `    <script src="${prefix}reader.js" defer></script>\n` : ""}  </body>
 </html>`.replace(/[ \t]+$/gm, "");
