@@ -58,6 +58,9 @@ function prepareSite() {
     site.curatedVisual?.homePhoto?.large,
     site.curatedVisual?.aboutPhoto?.src,
     site.curatedVisual?.aboutPhoto?.large,
+    site.curatedVisual?.essayPhoto?.src,
+    site.curatedVisual?.essayPhoto?.large,
+    ...Object.values(site.seo?.shareImages||{}).map(x=>x.src),
     ...site.paths.flatMap((section) => (section.timeline || []).flatMap((entry) => [entry.image, ...(entry.images || []).map((photo) => photo.src)])),
     ...publicPosts().map((post) => post.image),
     ...publicPosts().flatMap((post) => postMedia(post).flatMap(m => [m.src,m.captions,m.transcript].filter(v => v && !/^https:\/\//i.test(v)))),
@@ -84,7 +87,7 @@ function prepareSite() {
   // profile photo must not inherit this old image; the new original will be used.
   const profile = site.photo?.src?.replace(/^\/+/, "");
   const thumb=site.curatedVisual?.avatarSmall;
-  const avatar = thumb?.profileSource===site.photo?.src && thumb.src
+  const avatar = thumb?.profileSource===site.photo?.src && thumb?.src
     ? thumb.src.replace(/^\/+/, "")
     : profile === "assets/media/raffael-baptista.jpeg" ? "assets/media/raffael-baptista-avatar.jpg" : profile;
   if (avatar) {

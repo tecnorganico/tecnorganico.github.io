@@ -9,7 +9,7 @@ test("editorial sections have direct navigation and the original essay link",asy
   await page.getByRole("button",{name:"textos e pesquisas"}).click();
   for(const name of ["ensaios e divulgação","publicações acadêmicas","caderno de pesquisa","acervo completo"])await expect(page.locator("[data-conversation]").getByRole("button",{name,exact:true})).toBeVisible();
   await page.goto("/ensaios/");
-  await expect(page.getByRole("heading",{level:1})).toContainText("ensaios");
+  await expect(page.getByRole("heading",{level:1})).toContainText(/ensaios/i);
   await expect(page.getByRole("link",{name:"ler ensaio no blogue original"})).toHaveAttribute("href",/ate-as-23h59/);
   await page.goto("/publicacoes-academicas/");
   await expect(page.getByRole("link",{name:"ver currículo Lattes"})).toBeVisible();

@@ -60,6 +60,58 @@ content:
             type: string
             list: true
             description: Inclua somente temas públicos autorizados. Não copie trabalhos confidenciais do acervo.
+          - name: shareImages
+            label: Imagens de compartilhamento (JPEG ou PNG)
+            type: object
+            fields:
+              - name: home
+                type: object
+                label: Início
+                fields:
+                  - name: src
+                    type: image
+                    label: Imagem social
+                    options:
+                      media: images
+                  - name: alt
+                    type: text
+                    label: Texto alternativo
+              - name: portfolio
+                type: object
+                label: Sobre e portfólio
+                fields:
+                  - name: src
+                    type: image
+                    label: Imagem social
+                    options:
+                      media: images
+                  - name: alt
+                    type: text
+                    label: Texto alternativo
+              - name: ensaios
+                type: object
+                label: Ensaios
+                fields:
+                  - name: src
+                    type: image
+                    label: Imagem social
+                    options:
+                      media: images
+                  - name: alt
+                    type: text
+                    label: Texto alternativo
+              - name: default
+                type: object
+                label: Imagem de fallback do Jardim Digital
+                fields:
+                  - name: src
+                    type: image
+                    label: Imagem social
+                    options:
+                      media: images
+                  - name: alt
+                    type: text
+                    label: Texto alternativo
       - name: greeting
         label: Saudação inicial
         type: string
@@ -162,6 +214,29 @@ content:
               - name: large
                 type: image
                 label: Versão maior opcional
+                options:
+                  media: images
+                required: false
+              - name: alt
+                type: text
+                label: Texto alternativo
+              - name: credit
+                type: text
+                label: Crédito confirmado
+                required: false
+          - name: essayPhoto
+            type: object
+            label: Fotografia editorial de ensaios
+            required: false
+            fields:
+              - name: src
+                type: image
+                label: Versão pequena
+                options:
+                  media: images
+              - name: large
+                type: image
+                label: Versão maior
                 options:
                   media: images
                 required: false
